@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Waiter – Voice Assistant</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    label { font-weight: 600; }
+    input[type="number"] {
+      width: 90px;
+      padding: 6px 8px;
+      font-size: 16px;
+    }
+    select {
+      padding: 6px 10px;
+      font-size: 16px;
+      min-width: 160px;
+    }
+    #chat {
+      margin-top: 16px;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      min-height: 120px;
+      background: #fafafa;
+    }
+    .msg {
+      padding: 6px 0;
+    }
+    .user { color: #1a73e8; }
+    .ai { color: #0f9d58; }
+    button {
+      font-size: 20px;
+      padding: 15px 30px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      background: #4caf50;
+      color: white;
+    }
+    button.recording {
+      background: #e53935;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🍽️ AI Waiter – Voice Assistant</h2>
+<p>Click to talk, click again to stop.</p>
+
+<div class="row">
+  <label for="tableInput">Table #</label>
+  <input id="tableInput" type="number" min="1" max="100" value="1" />
+</div>
+<div class="row">
+  <label for="langSelect">Language</label>
+  <select id="langSelect">
+    <option value="english">English</option>
+    <option value="hindi">Hindi (हिन्दी)</option>
+    <option value="bengali">Bengali (বাংলা)</option>
+    <option value="hinglish">Hinglish (Hindi + English)</option>
+    <option value="banglish">Banglish (Bengali + English)</option>
+  </select>
+</div>
+
+<button id="btn">🎙️ Click to Talk</button>
+
+<div id="chat"></div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
