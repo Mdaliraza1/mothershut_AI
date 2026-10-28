@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Reception</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+</head>
+<body class="ops" data-mark="{{ restaurant[:1] }}">
+  <header class="topbar ops-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <div>
+        <div class="brand-name">Reception</div>
+        <div class="brand-sub">{{ restaurant }} · Floor</div>
+      </div>
+    </div>
+    <div class="ops-stats">
+      <span class="chip" id="countFree">– free</span>
+      <span class="chip" id="countBusy">– occupied</span>
+      <span class="ops-clock" id="clock"></span>
+    </div>
+  </header>
+
+  <main class="rx-wrap">
+    <section>
+      <div class="rx-legend">
+        <span class="s-free">Free</span><span class="s-seated">Seated</span><span class="s-ordering">Ordering</span>
+        <span class="s-dining">Dining</span><span class="s-bill">Bill shown</span><span class="s-paying">Paying</span>
+      </div>
+      <div class="rx-grid" id="grid"></div>
+    </section>
+
+    <aside class="rx-side">
+      <div class="panel">
+        <h3>Waiting list</h3>
+        <form class="form" id="waitForm">
+          <div class="form-row">
+            <input name="name" placeholder="Name" required>
+            <input name="size" type="number" min="1" max="50" value="2" required aria-label="Party size">
+          </div>
+          <input name="phone" placeholder="Phone (optional)" inputmode="tel">
+          <button class="btn btn-gold">Add to waiting list</button>
+        </form>
+        <div id="waitlist"></div>
+      </div>
+      <div class="panel">
+        <h3>Screens</h3>
+        <div class="detail-actions">
+          <a class="btn btn-ghost" href="/kitchen" target="_blank">Kitchen</a>
+          <a class="btn btn-ghost" href="/staff" target="_blank">Floor staff</a>
+          <a class="btn btn-ghost" href="/setup" target="_blank">Set up a tablet</a>
+          <a class="btn btn-ghost" href="/manager" target="_blank">Manager</a>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="/static/staff/staff-common.js"></script>
+  <script>
+  (() => {
+    const { api, esc, age, startClock, toast, rupees, modal, live } = Staff;
+    const grid = document.getElementById("grid"), waitEl = document.getElementById("waitlist");
+    const STATUS = { free: "Free", seated: "Seated", ordering: "Ordering", dining: "Dining", bill: "Bill shown", paying: "Paying" };
+    const LINE = { pending: "not sent", new: "sent", cooking: "cooking", ready: "ready", served: "served" };
+    let data = { tables: [], waitlist: [] };
+    let openTable = null, openModal = null;
+
+    function tile(t) {
+      const mins = t.opened_at ? age(t.opened_at).mins : 0;
+      const alerts = (t.requests || []).length + (t.overdue ? 1 : 0);
+      return `
+        <button class="tile s-${t.status}" data-table="${t.table}">
+          ${alerts ? `<span class="alert" title="Open requests">${alerts}</span>` : ""}
+          <span class="num">${t.table}</span>
+          <span class="st">${STATUS[t.status]}</span>
+          ${t.status !== "free" ? `<span class="who">${esc((t.guest || "Guests").split(" · ")[0])}${t.guest && t.guest.includes("·") ? ` · ${esc(t.guest.split(" · ")[1].split(" (")[0])}` : ""}</span>
+          <span class="meta"><span>${mins ? `${mins} min` : "just seated"}</span><span>${t.total ? rupees(t.total) : ""}</span></span>` : `<span class="meta"><span>Tap to seat</span></span>`}
+        </button>`;
+    }
+
+    function render() {
+      grid.innerHTML = data.tables.map(tile).join("");
+      const free = data.tables.filter((t) => t.status === "free").length;
+      document.getElementById("countFree").textContent = `${free} free`;
+      document.getElementById("countBusy").textContent = `${data.tables.length - free} occupied`;
+      waitEl.innerHTML = data.waitlist.length ? data.waitlist.map((w) => `
+        <div class="wait-row">
+          <strong>${esc(w.name)} · ${w.size}</strong>
+          <span class="sub">${age(w.added_at).text} waiting${w.phone ? ` · ${esc(w.phone)}` : ""}</span>
+          <span class="acts">
+            <button class="btn btn-gold mini" data-seat-wait="${w.id}">Seat</button>
+            <button class="btn btn-ghost mini" data-drop-wait="${w.id}" aria-label="Remove">✕</button>
+          </span>
+        </div>`).join("") : `<p class="muted small" style="margin:14px 0 0">No one waiting.</p>`;
+    }
+
+    let feed = null;
+    const poll = () => feed && feed.refresh();
+
+    const freeTables = (except) => data.tables.filter((t) => t.status === "free" && t.table !== except).map((t) => t.table);
+
+    function printText(text) {
+      const w = window.open("", "_blank", "width=440,height=720");
+      if (!w) { toast("Allow pop-ups to print"); return; }
+      w.document.write(`<pre style="font:13px/1.45 Consolas,monospace;margin:16px">${esc(text)}</pre>`);
+      w.document.close();
+      w.focus();
+      w.print();
+    }
+
+    function drawDetail() {
+      const t = data.tables.find((x) => x.table === openTable);
+      if (!t) return;
+      const body = openModal.el.querySelector(".modal-body");
+      if (t.status === "free") {
+        body.innerHTML = `
+          <form class="form" data-form="seat">
+            <p class="muted" style="margin:0">Table ${t.table} is free.</p>
+            <div class="form-row"><label>Guest name<input name="name" required></label><label>Party size<input name="size" type="number" min="1" max="50" value="2" required></label></div>
+            <div class="form-actions"><button class="btn btn-gold">Seat guests</button></div>
+          </form>`;
+        return;
+      }
+      const reqs = (t.requests || []).map((r) => `<li><span>⚑ ${esc(r.message)}</span><span class="sub">${esc(r.type)}</span></li>`).join("");
+      body.innerHTML = `
+        <p style="margin:0 0 4px"><strong>${esc(t.guest || "Guests")}</strong></p>
+        <p class="muted small" style="margin:0 0 14px">${STATUS[t.status]} · seated ${t.opened_at ? age(t.opened_at).text + (age(t.opened_at).mins ? " ago" : "") : ""} · ${esc(t.language || "")}</p>
+        <ul class="detail-lines">
+          ${t.lines.map((l) => `<li><span>${l.qty} × ${esc(l.name)}</span><span>${rupees(l.price * l.qty)}</span><span class="sub">${LINE[l.status] || l.status}${l.notes ? " · " + esc(l.notes) : ""}</span></li>`).join("") || `<li><span class="muted">Nothing ordered yet</span></li>`}
+          ${reqs}
+          <li><strong>Total</strong><strong>${rupees(t.total)}</strong></li>
+        </ul>
+        ${t.payment ? `<p class="muted small">Paying by ${esc(t.payment.method.toUpperCase())}${t.payment.split_ways > 1 ? `, split ${t.payment.split_ways} ways` : ""}.</p>` : ""}
+        <form class="form" data-form="settle" ${t.lines.length ? "" : "hidden"}>
+          <label>Take payment
+            <select name="method"><option value="cash">Cash</option><option value="card">Card</option><option value="upi">UPI</option></select>
+          </label>
+          <button class="btn btn-gold">Payment received — close table</button>
+        </form>
+        <div class="detail-actions" style="margin-top:12px">
+          <button class="btn btn-ghost" data-act="print" ${t.bill ? "" : "disabled"}>Print bill</button>
+          <button class="btn btn-ghost" data-act="move">Move table</button>
+          <a class="btn btn-ghost" href="/table?table=${t.table}" target="_blank">Table screen</a>
+          <button class="btn btn-ghost" data-act="reset">Clear table</button>
+        </div>`;
+      if (t.payment) body.querySelector("select[name=method]").value = t.payment.method;
+    }
+
+    function openDetail(table) {
+      openTable = table;
+      openModal = modal(`Table ${table}`, "");
+      drawDetail();
+      const el = openModal.el;
+      el.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        try {
+          if (f.dataset.form === "seat") {
+            await api(`/api/reception/tables/${table}/seat`, { name: f.name.value, size: Number(f.size.value) });
+            toast(`Table ${table} seated`);
+          } else if (f.dataset.form === "settle") {
+            if (!confirm(`Confirm ${f.method.value.toUpperCase()} payment received for table ${table}? This issues the invoice and frees the table.`)) return;
+            await api(`/api/reception/tables/${table}/settle`, { method: f.method.value });
+            toast(`Table ${table} paid and closed`);
+            openModal.close(); openTable = null;
+          }
+          poll();
+        } catch (err) { toast(err.message); }
+      });
+      el.addEventListener("click", async (e) => {
+        const act = e.target.closest("[data-act]")?.dataset.act;
+        if (!act) return;
+        const t = data.tables.find((x) => x.table === table);
+        try {
+          if (act === "print" && t.bill) {
+            const rec = await api(`/api/bills/${encodeURIComponent(t.bill.bill_no)}`);
+            printText(rec.text);
+          } else if (act === "move") {
+            const options = freeTables(table);
+            if (!options.length) { toast("No free tables"); return; }
+            const to = prompt(`Move table ${table} to which table?\nFree: ${options.join(", ")}`);
+            if (!to) return;
+            await api(`/api/reception/tables/${table}/move`, { to: Number(to) });
+            toast(`Moved to table ${to}`);
+            openModal.close(); openTable = null; poll();
+          } else if (act === "reset") {
+            if (!confirm(`Clear table ${table} without billing? Use this only if the guests left or it was a test.`)) return;
+            await api(`/api/reception/tables/${table}/reset`, {});
+            toast(`Table ${table} cleared`);
+            openModal.close(); openTable = null; poll();
+          }
+        } catch (err) { toast(err.message); }
+      });
+      const obs = new MutationObserver(() => { if (!document.body.contains(el)) { openTable = null; obs.disconnect(); } });
+      obs.observe(document.body, { childList: true });
+    }
+
+    grid.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-table]");
+      if (b) openDetail(Number(b.dataset.table));
+    });
+
+    document.getElementById("waitForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      try {
+        await api("/api/reception/waitlist", { name: f.name.value, size: Number(f.size.value), phone: f.phone.value });
+        f.reset(); f.size.value = 2; poll();
+      } catch (err) { toast(err.message); }
+    });
+    waitEl.addEventListener("click", async (e) => {
+      const seat = e.target.closest("[data-seat-wait]"), drop = e.target.closest("[data-drop-wait]");
+      try {
+        if (drop) { await api(`/api/reception/waitlist/${drop.dataset.dropWait}/remove`, {}); poll(); }
+        if (seat) {
+          const w = data.waitlist.find((x) => x.id === seat.dataset.seatWait);
+          const options = freeTables();
+          if (!options.length) { toast("No free tables yet"); return; }
+          const to = prompt(`Seat ${w.name} (${w.size}) at which table?\nFree: ${options.join(", ")}`, options[0]);
+          if (!to) return;
+          await api(`/api/reception/tables/${Number(to)}/seat`, { name: w.name, size: w.size, waitlist_id: w.id });
+          toast(`${w.name} seated at table ${to}`);
+          poll();
+        }
+      } catch (err) { toast(err.message); }
+    });
+
+    startClock(document.getElementById("clock"));
+    live("/api/reception/tables", "/api/reception/events", (d) => { data = d; render(); }).then((f) => { feed = f; });
+    setInterval(render, 30000);  // only refreshes the "x min seated / waiting" times
+  })();
+  </script>
+</body>
+</html>

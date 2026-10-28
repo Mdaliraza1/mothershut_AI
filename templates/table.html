@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Maya</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+</head>
+<body data-state="idle" data-table="{{ table }}">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <div>
+        <div class="brand-name" id="brandName">{{ restaurant }}</div>
+        <div class="brand-sub">{{ tagline }}</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <label class="lang-select">
+        <span class="sr-only">Language</span>
+        <select id="langSelect">
+          <option value="english">English</option>
+          <option value="hindi">हिन्दी</option>
+          <option value="bengali">বাংলা</option>
+          <option value="hinglish">Hinglish</option>
+          <option value="banglish">Banglish</option>
+        </select>
+      </label>
+      <span class="chip chip-party" id="partyChip" hidden></span>
+      <span class="chip">Table {{ table }}</span>
+      <button class="service-btn" id="serviceBtn" aria-label="Call staff">
+        <svg viewBox="0 0 24 24"><path d="M6 15a6 6 0 0 1 12 0M4 15h16M12 9V7M10 7h4M5 19h14"/></svg>
+        <span>Call staff</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="orb-wrap">
+        <button class="orb" id="orb" aria-label="Talk to Maya">
+          <span class="ring r1"></span>
+          <span class="ring r2"></span>
+          <span class="orb-core"></span>
+        </button>
+        <div class="status">
+          <span class="status-dot"></span>
+          <span id="statusText">Tap to talk to Maya</span>
+        </div>
+      </div>
+
+      <div class="notice" id="notice" role="status" hidden>
+        <span class="notice-ic">👨‍🍳</span>
+        <p id="noticeText"></p>
+        <button class="icon-btn" id="noticeClose" aria-label="Dismiss"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+
+      <div class="dish-stage" id="dishStage" hidden>
+        <button class="dish-close" id="dishClose" aria-label="Hide dishes"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        <div class="dishes" id="dishes" aria-live="polite"></div>
+      </div>
+
+      <div class="captions" id="captions" aria-live="polite"></div>
+
+      <nav class="controls">
+        <button class="ctrl" id="menuBtn">
+          <svg viewBox="0 0 24 24"><path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2zM22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/></svg>
+          <span>Menu</span>
+        </button>
+        <button class="mic" id="micBtn" aria-label="Talk to Maya">
+          <svg class="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+          <svg class="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        </button>
+        <button class="ctrl" id="billBtn">
+          <svg viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2zM9 7h6M9 11h6M9 15h4"/></svg>
+          <span>Bill</span>
+        </button>
+      </nav>
+    </section>
+
+    <aside class="order" id="orderPanel">
+      <button class="sheet-handle" id="sheetHandle" aria-expanded="false">
+        <span class="grabber"></span>
+        <span class="sheet-handle-row">
+          <span>Your order</span>
+          <span id="orderSummary" class="muted">No items yet</span>
+        </span>
+      </button>
+      <div class="order-head">
+        <h2>Your order</h2>
+        <span class="muted" id="orderParty">Table {{ table }}</span>
+      </div>
+      <ul class="order-lines" id="orderLines"></ul>
+      <div class="order-empty" id="orderEmpty">
+        <svg viewBox="0 0 24 24"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M12 4v0M4 15h16l-1.5 4h-13z"/></svg>
+        <p>Nothing ordered yet.</p>
+        <p class="muted">Ask Maya for a recommendation, or browse the menu.</p>
+      </div>
+      <footer class="order-foot">
+        <div class="order-total"><span>Subtotal</span><strong id="orderSubtotal">₹0</strong></div>
+        <button class="btn btn-gold" id="sendKitchenBtn" hidden>Send to kitchen</button>
+        <button class="btn btn-ghost" id="askBillBtn" disabled>Ask for the bill</button>
+      </footer>
+    </aside>
+  </main>
+
+  <!-- Menu -->
+  <div class="sheet" id="menuSheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel sheet-panel-wide">
+      <header class="sheet-head">
+        <h2 id="menuTitle">Our Menu</h2>
+        <div class="menu-tools">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="menuSearch" type="search" placeholder="Search dishes" autocomplete="off">
+          </label>
+          <label class="toggle"><input type="checkbox" id="vegOnly"><span class="veg-dot veg"></span>Veg only</label>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close menu"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="tabs" id="menuTabs" role="tablist"></div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </div>
+
+  <!-- Bill & payment -->
+  <div class="sheet" id="billSheet" role="dialog" aria-modal="true" aria-labelledby="billTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel">
+      <header class="sheet-head">
+        <div>
+          <h2 id="billTitle">Your bill</h2>
+          <div class="muted small" id="billNo"></div>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close bill"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="bill-body">
+        <div class="bill-card">
+          <ul class="bill-lines" id="billLines"></ul>
+          <dl class="bill-totals" id="billTotals"></dl>
+          <div class="bill-grand"><span>Grand total</span><strong id="billGrand"></strong></div>
+          <p class="bill-tax" id="billTax"></p>
+        </div>
+
+        <section class="pay" id="payChoose">
+          <h3>How would you like to pay?</h3>
+          <div class="split">
+            <span>Split between</span>
+            <div class="stepper">
+              <button id="splitMinus" aria-label="Fewer people">−</button>
+              <output id="splitCount">1</output>
+              <button id="splitPlus" aria-label="More people">+</button>
+            </div>
+            <span class="muted" id="splitEach"></span>
+          </div>
+          <div class="pay-options">
+            <button class="pay-opt" data-method="upi">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+              <strong>UPI</strong><span>Scan &amp; pay</span>
+            </button>
+            <button class="pay-opt" data-method="card">
+              <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+              <strong>Card</strong><span>We'll bring the machine</span>
+            </button>
+            <button class="pay-opt" data-method="cash">
+              <svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+              <strong>Cash</strong><span>Pay at the table</span>
+            </button>
+          </div>
+        </section>
+
+        <section class="pay pay-wait" id="payWait" hidden>
+          <div id="payQrWrap" class="qr-wrap" hidden>
+            <div id="payQr" class="qr"></div>
+            <p class="muted small">Scan with any UPI app — GPay, PhonePe, Paytm</p>
+          </div>
+          <div id="payStaff" class="staff" hidden>
+            <div class="staff-anim"><span></span><span></span><span></span></div>
+          </div>
+          <p class="pay-amount" id="payAmount"></p>
+          <p class="muted" id="payNote"></p>
+          <button class="btn btn-gold" id="paidBtn">I've paid</button>
+          <button class="link-btn" id="changePayBtn">Change payment method</button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Call staff -->
+  <div class="sheet" id="serviceSheet" role="dialog" aria-modal="true" aria-labelledby="serviceTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel">
+      <header class="sheet-head">
+        <div>
+          <h2 id="serviceTitle">How can we help?</h2>
+          <div class="muted small">Someone from our team will come to your table.</div>
+        </div>
+        <button class="icon-btn" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </header>
+      <div class="service-grid">
+        <button class="service-opt" data-service="water" data-msg="Water for the table"><span>💧</span>Water</button>
+        <button class="service-opt" data-service="cutlery" data-msg="Cutlery, napkins or plates"><span>🍴</span>Cutlery &amp; napkins</button>
+        <button class="service-opt" data-service="cleaning" data-msg="Please clean the table"><span>🧽</span>Clean the table</button>
+        <button class="service-opt" data-service="assistance" data-msg="Guest would like a waiter at the table"><span>🙋</span>Call a waiter</button>
+        <button class="service-opt" data-service="manager" data-msg="Guest asked for the manager"><span>★</span>Speak to the manager</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Welcome -->
+  <div class="overlay" id="welcome" hidden>
+    <div class="welcome-card">
+      <span class="brand-mark brand-mark-lg" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <p class="eyebrow" id="welcomeGreeting">Good evening</p>
+      <h1>Welcome to <span id="welcomeName">{{ restaurant }}</span></h1>
+      <p class="muted">I'm Maya, your waiter tonight. Just talk to me — I'll take your order, suggest dishes and bring the bill.</p>
+      <div class="lang-chips" id="langChips">
+        <button data-lang="english">English</button>
+        <button data-lang="hindi">हिन्दी</button>
+        <button data-lang="bengali">বাংলা</button>
+        <button data-lang="hinglish">Hinglish</button>
+        <button data-lang="banglish">Banglish</button>
+      </div>
+      <button class="btn btn-gold btn-lg" id="welcomeTalk">
+        <svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
+        Talk to Maya
+      </button>
+      <button class="link-btn" id="welcomeMenu">or browse the menu</button>
+    </div>
+  </div>
+
+  <!-- Thank you -->
+  <div class="overlay" id="thanks" hidden>
+    <div class="welcome-card">
+      <div class="check-anim"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <h1>Thank you!</h1>
+      <p class="muted">We hope you enjoyed your meal. See you again soon.</p>
+      <button class="btn btn-ghost" id="newTableBtn">Start a new table</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="remoteAudio" autoplay></audio>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="/static/table/table.js"></script>
+</body>
+</html>

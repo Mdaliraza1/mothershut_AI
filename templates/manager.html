@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Manager</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+</head>
+<body class="ops" data-scope="manager" data-mark="{{ restaurant[:1] }}">
+  <header class="topbar ops-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <div>
+        <div class="brand-name">Manager</div>
+        <div class="brand-sub">{{ restaurant }} · Back office</div>
+      </div>
+    </div>
+    <div class="ops-stats"><a class="btn btn-ghost ops-sound" href="/reception">Reception</a></div>
+  </header>
+
+  <nav class="mg-tabs" role="tablist">
+    <button class="mg-tab" data-tab="sales" aria-selected="true">Sales</button>
+    <button class="mg-tab" data-tab="bills" aria-selected="false">Bills</button>
+    <button class="mg-tab" data-tab="menu" aria-selected="false">Menu &amp; stock</button>
+    <button class="mg-tab" data-tab="settings" aria-selected="false">Settings</button>
+  </nav>
+
+  <main class="mg-wrap">
+    <section data-pane="sales">
+      <div class="mg-toolbar"><input type="date" id="salesDate"><button class="btn btn-ghost mini" id="printDay">Print day summary</button></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="mg-cols">
+        <div class="panel"><h3>Top dishes</h3><div class="bars" id="topDishes"></div></div>
+        <div class="panel"><h3>Payments</h3><div class="bars" id="byMethod"></div><h3 style="margin-top:22px">Sales by hour</h3><div class="bars" id="byHour"></div></div>
+      </div>
+    </section>
+
+    <section data-pane="bills" hidden>
+      <div class="mg-toolbar"><input type="date" id="billsDate"><span class="muted small" id="billsSummary"></span></div>
+      <div class="panel" style="padding:0;overflow-x:auto">
+        <table class="table-list">
+          <thead><tr><th>Invoice</th><th class="hide-sm">Time</th><th>Table</th><th class="hide-sm">Guest</th><th>Paid by</th><th class="num">Amount</th><th></th></tr></thead>
+          <tbody id="billsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-pane="menu" hidden>
+      <div class="mg-toolbar">
+        <input type="search" id="menuSearch" placeholder="Search dishes">
+        <select id="menuCat"><option value="">All categories</option></select>
+        <button class="btn btn-gold mini" id="addDish">+ Add dish</button>
+      </div>
+      <div class="panel" style="padding:0;overflow-x:auto">
+        <table class="table-list">
+          <thead><tr><th>Dish</th><th class="hide-sm">Category</th><th class="num">Price</th><th class="hide-sm">Serving time</th><th>Stock</th><th></th></tr></thead>
+          <tbody id="menuBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-pane="settings" hidden>
+      <form class="form settings-grid" id="settingsForm">
+        <label>Restaurant name<input name="restaurant_name" required></label>
+        <label>Tagline<input name="tagline"></label>
+        <label class="full">Address (printed on bills)<input name="address"></label>
+        <label>Phone<input name="phone"></label>
+        <label>GSTIN<input name="gstin" maxlength="15" placeholder="e.g. 19ABCDE1234F1Z5"></label>
+        <label>FSSAI licence no.<input name="fssai"></label>
+        <label>Invoice prefix<input name="invoice_prefix" maxlength="8"></label>
+        <label>Number of tables<input name="tables" type="number" min="1" max="200"></label>
+        <label>UPI ID (for QR payments)<input name="upi_id" placeholder="restaurant@okaxis"></label>
+        <label>GST % (included in menu prices)<input name="gst_percent" type="number" step="0.5" min="0" max="28"></label>
+        <label>Service charge % (added on top)<input name="service_charge_percent" type="number" step="0.5" min="0" max="20"></label>
+        <label class="check full"><input type="checkbox" name="noisy_mode"> Noisy dining room mode — stricter listening, ignores background chatter, guests can't interrupt Maya</label>
+        <label class="check full"><input type="checkbox" name="tap_to_talk"> Tap-to-talk — guests tap the mic for each sentence (very loud venues)</label>
+        <div class="form-actions full"><button class="btn btn-gold">Save settings</button></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/static/staff/staff-common.js"></script>
+  <script>
+  (() => {
+    const { api, esc, toast, rupees, modal } = Staff;
+    const $ = (id) => document.getElementById(id);
+    const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+    $("salesDate").value = today; $("billsDate").value = today;
+    let menu = [];
+
+    // ---------- Tabs ----------
+    const loaders = { sales: loadSales, bills: loadBills, menu: loadMenu, settings: loadSettings };
+    document.querySelectorAll(".mg-tab").forEach((tab) => tab.addEventListener("click", () => {
+      document.querySelectorAll(".mg-tab").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      document.querySelectorAll("[data-pane]").forEach((p) => { p.hidden = p.dataset.pane !== tab.dataset.tab; });
+      loaders[tab.dataset.tab]();
+    }));
+
+    function bars(el, rows, fmt = rupees) {
+      const max = Math.max(1, ...rows.map((r) => r.value));
+      el.innerHTML = rows.length ? rows.map((r) => `
+        <div class="bar"><span>${esc(r.label)}</span><span class="track"><span class="fill" style="width:${(r.value / max) * 100}%"></span></span><span class="num">${fmt(r.value)}</span></div>`).join("")
+        : `<p class="muted small">No sales yet.</p>`;
+    }
+
+    // ---------- Sales ----------
+    let lastReport = null;
+    async function loadSales() {
+      const r = lastReport = await api(`/api/manager/report?day=${$("salesDate").value}`);
+      const kpi = (k, v, s = "") => `<div class="kpi"><div class="k">${k}</div><div class="v">${v}</div>${s ? `<div class="s">${s}</div>` : ""}</div>`;
+      $("kpis").innerHTML =
+        kpi("Sales", rupees(r.sales), "incl. GST") + kpi("Bills", r.bills) + kpi("Covers", r.covers || "–") +
+        kpi("Average bill", rupees(r.average_bill)) + kpi("Per cover", r.per_cover ? rupees(r.per_cover) : "–") +
+        kpi("GST in sales", rupees(r.cgst + r.sgst), `CGST ${rupees(r.cgst)} · SGST ${rupees(r.sgst)}`) +
+        kpi("Voids", r.voids.count, r.voids.count ? rupees(r.voids.amount) : "");
+      bars($("topDishes"), r.top_dishes.map((d) => ({ label: d.item, value: d.qty })), (v) => `${v} sold`);
+      bars($("byMethod"), Object.entries(r.by_method).map(([m, v]) => ({ label: m.toUpperCase(), value: v })));
+      bars($("byHour"), Object.entries(r.by_hour).map(([h, v]) => ({ label: `${h}:00`, value: v })));
+    }
+    $("salesDate").addEventListener("change", loadSales);
+    $("printDay").addEventListener("click", () => {
+      const r = lastReport; if (!r) return;
+      const lines = [`DAY SUMMARY  ${r.date}`, "", `Sales (incl. GST)  ${rupees(r.sales)}`, `Bills             ${r.bills}`, `Covers            ${r.covers}`,
+        `Taxable value     ${rupees(r.taxable_value)}`, `CGST              ${rupees(r.cgst)}`, `SGST              ${rupees(r.sgst)}`,
+        `Service charge    ${rupees(r.service_charge)}`, "", ...Object.entries(r.by_method).map(([m, v]) => `${m.toUpperCase().padEnd(18)}${rupees(v)}`),
+        "", `Voids             ${r.voids.count} (${rupees(r.voids.amount)})`];
+      const w = window.open("", "_blank", "width=440,height=640");
+      w.document.write(`<pre style="font:13px/1.5 Consolas,monospace;margin:16px">${esc(lines.join("\n"))}</pre>`); w.document.close(); w.print();
+    });
+
+    // ---------- Bills ----------
+    let bills = [];
+    async function loadBills() {
+      bills = await api(`/api/manager/bills?day=${$("billsDate").value}`);
+      const valid = bills.filter((b) => !b.void);
+      $("billsSummary").textContent = `${valid.length} bills · ${rupees(valid.reduce((s, b) => s + b.grand_total, 0))}`;
+      $("billsBody").innerHTML = bills.map((b, i) => `
+        <tr class="${b.void ? "void" : ""}">
+          <td>${esc(b.invoice_no || b.bill_no)}${b.void ? ` <span class="tag red">VOID</span>` : ""}</td>
+          <td class="hide-sm">${esc(b.payment.paid_at.slice(11, 16))}</td>
+          <td>${b.table}</td>
+          <td class="hide-sm">${esc((b.guest || "").split(" · ")[0])}</td>
+          <td>${esc(b.payment.method.toUpperCase())}</td>
+          <td class="num">${rupees(b.grand_total)}</td>
+          <td class="num"><button class="btn btn-ghost mini" data-view="${i}">View</button> ${b.void ? "" : `<button class="btn btn-ghost mini" data-void="${i}">Void</button>`}</td>
+        </tr>`).join("") || `<tr><td colspan="7" class="muted">No bills on this day.</td></tr>`;
+    }
+    $("billsDate").addEventListener("change", loadBills);
+    $("billsBody").addEventListener("click", async (e) => {
+      const v = e.target.closest("[data-view]"), vo = e.target.closest("[data-void]");
+      if (v) {
+        const b = bills[v.dataset.view];
+        const m = modal(esc(b.invoice_no || b.bill_no), `<div class="receipt">${esc(b.text)}</div><div class="form-actions"><button class="btn btn-gold" data-print>Print</button></div>`);
+        m.el.querySelector("[data-print]").addEventListener("click", () => {
+          const w = window.open("", "_blank", "width=440,height=720");
+          w.document.write(`<pre style="font:13px/1.45 Consolas,monospace;margin:16px">${esc(b.text)}</pre>`); w.document.close(); w.print();
+        });
+      }
+      if (vo) {
+        const b = bills[vo.dataset.void];
+        const reason = prompt(`Void ${b.invoice_no}? It stays in the records but is removed from sales.\nReason:`);
+        if (!reason) return;
+        try { await api(`/api/manager/bills/${encodeURIComponent(b.bill_no)}/void`, { reason }); toast("Bill voided"); loadBills(); }
+        catch (err) { toast(err.message); }
+      }
+    });
+
+    // ---------- Menu & stock ----------
+    async function loadMenu() {
+      menu = await api("/api/manager/menu");
+      const sel = $("menuCat"), current = sel.value;
+      sel.innerHTML = `<option value="">All categories</option>` + menu.map((c) => `<option>${esc(c.category)}</option>`).join("");
+      sel.value = current;
+      drawMenu();
+    }
+    function stockTag(d) {
+      if (d.switched_off) return `<span class="tag red">Out of stock</span>`;
+      if (d.count !== null && d.count !== undefined) return d.count > 0 ? `<span class="tag">${d.count} left</span>` : `<span class="tag red">Sold out</span>`;
+      return `<span class="tag green">In stock</span>`;
+    }
+    function drawMenu() {
+      const q = $("menuSearch").value.trim().toLowerCase(), cat = $("menuCat").value;
+      const rows = [];
+      for (const c of menu) {
+        if (cat && c.category !== cat) continue;
+        for (const d of c.items) {
+          if (q && !d.name.toLowerCase().includes(q)) continue;
+          rows.push(`
+            <tr>
+              <td><span class="menu-row-name">${d.image ? `<img src="${d.image}" alt="" loading="lazy">` : `<span class="ph-sm"></span>`}<span><span class="veg-dot ${d.type === "veg" ? "veg" : "nonveg"}" style="margin:0 6px 0 0;vertical-align:-1px"></span>${esc(d.name)}</span></span></td>
+              <td class="hide-sm">${esc(c.category)}</td>
+              <td class="num">${rupees(d.price)}</td>
+              <td class="hide-sm">${esc(d.available_time || "All day")}</td>
+              <td>${stockTag(d)}</td>
+              <td class="num"><button class="btn btn-ghost mini" data-edit="${esc(d.name)}">Edit</button></td>
+            </tr>`);
+        }
+      }
+      $("menuBody").innerHTML = rows.join("") || `<tr><td colspan="6" class="muted">No dishes match.</td></tr>`;
+    }
+    $("menuSearch").addEventListener("input", drawMenu);
+    $("menuCat").addEventListener("change", drawMenu);
+
+    function findDish(name) {
+      for (const c of menu) { const d = c.items.find((x) => x.name === name); if (d) return { ...d, category: c.category }; }
+      return null;
+    }
+
+    $("menuBody").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-edit]");
+      if (!b) return;
+      const d = findDish(b.dataset.edit);
+      const m = modal(esc(d.name), `
+        <form class="form">
+          <div class="form-row">
+            <label>Price (₹, incl. GST)<input name="price" type="number" min="1" step="1" value="${d.price}" required></label>
+            <label>Type<select name="type"><option value="veg">Veg</option><option value="nonveg">Non-veg</option></select></label>
+          </div>
+          <div class="form-row">
+            <label>Serving time (blank = all day)<input name="available_time" value="${esc(d.available_time)}" placeholder="11:00-16:00"></label>
+            <label>Today's limit (blank = unlimited)<input name="count" type="number" min="0" value="${d.count ?? ""}"></label>
+          </div>
+          <label>Allergens (Maya tells guests)<input name="allergens" value="${esc(d.allergens)}" placeholder="e.g. nuts, dairy, gluten"></label>
+          <label>Description<textarea name="description">${esc(d.description)}</textarea></label>
+          <label class="check"><input type="checkbox" name="in_stock" ${d.switched_off ? "" : "checked"}> In stock</label>
+          <div class="form-actions"><button type="button" class="btn btn-ghost" data-remove>Remove dish</button><button class="btn btn-gold">Save</button></div>
+        </form>`);
+      const f = m.el.querySelector("form");
+      f.type.value = d.type;
+      f.addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        try {
+          await api("/api/manager/menu/update", { name: d.name, price: Number(f.price.value), type: f.type.value,
+            available_time: f.available_time.value.trim(), allergens: f.allergens.value.trim(), description: f.description.value.trim() });
+          await api("/api/manager/menu/count", { name: d.name, count: f.count.value === "" ? null : Number(f.count.value) });
+          if (f.in_stock.checked === d.switched_off) await api("/api/manager/menu/availability", { item: d.name, available: f.in_stock.checked });
+          toast("Saved — tables see it right away"); m.close(); loadMenu();
+        } catch (err) { toast(err.message); }
+      });
+      f.querySelector("[data-remove]").addEventListener("click", async () => {
+        if (!confirm(`Remove ${d.name} from the menu?`)) return;
+        try { await api("/api/manager/menu/remove", { name: d.name }); toast("Removed"); m.close(); loadMenu(); }
+        catch (err) { toast(err.message); }
+      });
+    });
+
+    $("addDish").addEventListener("click", () => {
+      const m = modal("Add dish", `
+        <form class="form">
+          <label>Name<input name="name" required></label>
+          <div class="form-row">
+            <label>Category<select name="category">${menu.map((c) => `<option>${esc(c.category)}</option>`).join("")}</select></label>
+            <label>Price (₹, incl. GST)<input name="price" type="number" min="1" required></label>
+          </div>
+          <div class="form-row">
+            <label>Type<select name="type"><option value="veg">Veg</option><option value="nonveg">Non-veg</option></select></label>
+            <label>Serving time (blank = all day)<input name="available_time" placeholder="11:00-16:00"></label>
+          </div>
+          <div class="form-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-gold">Add to menu</button></div>
+        </form>`);
+      m.el.querySelector("form").addEventListener("submit", async (ev) => {
+        ev.preventDefault();
+        const f = ev.target;
+        try {
+          await api("/api/manager/menu/add", { name: f.name.value, category: f.category.value, price: Number(f.price.value), type: f.type.value, available_time: f.available_time.value.trim() });
+          toast("Added — Maya can recommend it now"); m.close(); loadMenu();
+        } catch (err) { toast(err.message); }
+      });
+    });
+
+    // ---------- Settings ----------
+    async function loadSettings() {
+      const s = await api("/api/manager/settings");
+      const f = $("settingsForm");
+      for (const [k, v] of Object.entries(s)) {
+        const input = f.elements[k];
+        if (!input) continue;
+        if (input.type === "checkbox") input.checked = !!v; else input.value = v;
+      }
+    }
+    $("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = e.target, body = {};
+      for (const el of f.elements) {
+        if (!el.name) continue;
+        body[el.name] = el.type === "checkbox" ? el.checked : el.value;
+      }
+      try { await api("/api/manager/settings", body); toast("Settings saved"); }
+      catch (err) { toast(err.message); }
+    });
+
+    loadSales().catch((e) => toast(e.message));
+  })();
+  </script>
+</body>
+</html>

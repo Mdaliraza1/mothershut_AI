@@ -181,16 +181,21 @@ def get_suggest_next_course(order: dict) -> str:
 
 
 def has_stock(item_name: str, qty: int) -> bool:
+    """In stock: the kitchen hasn't switched it off, and any daily count covers the quantity."""
     item = find_item(item_name)
-    if not item:
+    if not item or not item.get("available", True):
         return False
-    return item.get("stock", 0) >= qty
+    return item.get("stock") is None or item["stock"] >= qty
 
 
 def reduce_stock(item_name: str, qty: int) -> None:
-    item = find_item(item_name)
-    if item:
-        item["stock"] -= qty
+    from app import menu_store
+    menu_store.adjust_count(item_name, -qty)
+
+
+def restore_stock(item_name: str, qty: int) -> None:
+    from app import menu_store
+    menu_store.adjust_count(item_name, qty)
 
 
 def get_out_of_stock_items() -> list[str]:
@@ -200,7 +205,7 @@ def get_out_of_stock_items() -> list[str]:
         item = find_item(item_name)
         if not item:
             continue
-        if item.get("stock", 0) < 1:
+        if not has_stock(item_name, 1):
             out.append(item_name)
     return out
 
@@ -222,7 +227,7 @@ def get_unavailable_now_items() -> dict[str, str]:
         item = find_item(item_name)
         if not item:
             continue
-        if item.get("stock", 0) < 1:
+        if not has_stock(item_name, 1):
             unavailable[item_name] = "out_of_stock"
             continue
         if not is_time_available(item_name):

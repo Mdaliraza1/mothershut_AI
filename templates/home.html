@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Maya</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+  <style>
+    .home { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; }
+    .home-inner { width: min(980px, 100%); text-align: center; }
+    .home h1 { margin: 0 0 6px; font-family: var(--font-display); font-size: clamp(38px, 6vw, 58px); font-weight: 600; }
+    .home .lead { margin: 0 0 36px; color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; text-align: left; }
+    .card { display: flex; flex-direction: column; gap: 6px; padding: 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--line-2); color: inherit; text-decoration: none; transition: transform 0.15s, border-color 0.2s; }
+    .card:hover { transform: translateY(-3px); border-color: rgba(217, 174, 99, 0.6); }
+    .card .ic { font-size: 28px; }
+    .card strong { font-size: 18px; }
+    .card span { color: var(--muted); font-size: 13.5px; line-height: 1.45; }
+    .card form { display: flex; gap: 8px; margin-top: 8px; }
+    .card select { flex: 1; height: 40px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); padding: 0 10px; font: 14px var(--font-ui); }
+  </style>
+</head>
+<body class="ops">
+  <main class="home">
+    <div class="home-inner">
+      <span class="brand-mark brand-mark-lg" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <h1>{{ restaurant }}</h1>
+      <p class="lead">{{ tagline }} · Maya, the AI waiter</p>
+      <div class="cards">
+        <div class="card">
+          <span class="ic">🍽</span><strong>Table screen</strong><span>What guests see: talk to Maya, menu with photos, order, bill and payment.</span>
+          <form action="/table"><select name="table" aria-label="Table">{% for n in range(1, tables + 1) %}<option value="{{ n }}">Table {{ n }}</option>{% endfor %}</select><button class="btn btn-gold mini">Open</button></form>
+        </div>
+        <a class="card" href="/reception"><span class="ic">🛎</span><strong>Reception</strong><span>Floor map, seat guests, waiting list, take payment, print bills, move tables.</span></a>
+        <a class="card" href="/kitchen"><span class="ic">👨‍🍳</span><strong>Kitchen</strong><span>Live tickets, cooking status, out-of-stock switches, messages to tables.</span></a>
+        <a class="card" href="/staff"><span class="ic">🙋</span><strong>Floor staff</strong><span>Water, cleaning, food to serve, complaints, payments to collect.</span></a>
+        <a class="card" href="/manager"><span class="ic">📊</span><strong>Manager</strong><span>Sales, bills and voids, menu &amp; prices, settings and GST details.</span></a>
+        <a class="card" href="/setup"><span class="ic">📱</span><strong>Set up a tablet</strong><span>Lock a tablet to its table so guests can't switch tables.</span></a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

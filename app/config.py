@@ -3,30 +3,22 @@ import os
 from pathlib import Path
 
 from dotenv import load_dotenv
-import openai
 
 from app import menu
 
-load_dotenv()
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 if not OPENAI_API_KEY:
     raise RuntimeError("OPENAI_API_KEY missing")
 
-openai.api_key = OPENAI_API_KEY
-
-BASE_DIR = Path(__file__).resolve().parent.parent
+# Runtime data: live orders, bills, kitchen tickets, staff requests, transcripts.
 ORDERS_DIR = BASE_DIR / "orders"
 ORDERS_DIR.mkdir(parents=True, exist_ok=True)
-
-SESSION_END_MARKER = "##SESSION_END##"
-VOICE = "nova"
-WS_CHUNK_TIMEOUT = 15.0
-WS_RECORDING_MAX_SECONDS = 60.0
-# Max time for full pipeline (Whisper + GPT + TTS). Prevents stuck requests when API hangs.
-VOICE_PROCESS_TIMEOUT = 120.0
-# Timeout for each OpenAI API call (transcribe, chat, TTS) so one slow call doesn't block forever.
-OPENAI_REQUEST_TIMEOUT = 90.0
+# Restaurant state the manager edits: settings, menu changes, stock, invoice counter, waitlist.
+DATA_DIR = BASE_DIR / "data"
+DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 MENU = menu.MENU
 WORD_NUMBERS = {
