@@ -878,8 +878,11 @@
   el.newTableBtn.addEventListener("click", resetForNewGuests);
 
   async function setLanguage(lang) {
-    applyState(await api(`/api/table/${TABLE}/language`, { language: lang }));
-    if (connected) send({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Screen] Guest switched the language to ${lang}. Reply in ${lang} from now on.` }] } });
+    const r = await api(`/api/table/${TABLE}/language`, { language: lang });
+    applyState(r.state);
+    if (!connected) return;
+    send({ type: "session.update", session: { type: "realtime", instructions: r.instructions } });
+    send({ type: "conversation.item.create", item: { type: "message", role: "user", content: [{ type: "input_text", text: `[Screen] Guest switched the language to ${lang}. Reply in ${lang} from now on.` }] } });
   }
   el.langSelect.addEventListener("change", () => setLanguage(el.langSelect.value));
   el.langChips.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setLanguage(b.dataset.lang); });

@@ -232,6 +232,16 @@ def run() -> None:
     check("removed dish gone", not menu_helpers.is_item_in_menu("Smoke Test Kulfi"))
     check("settings validated", client.post("/api/manager/settings", json={"gst_percent": 99}).status_code == 400)
 
+    print("Language")
+    def lang_of(r): return r["state"]["language"]
+    check("follows the guest's language", lang_of(tool(T2, "set_language", language="hinglish", requested=False)) == "hinglish")
+    check("guest can ask for a language", lang_of(tool(T2, "set_language", language="english", requested=True)) == "english")
+    check("doesn't drift after the guest asked", lang_of(tool(T2, "set_language", language="hinglish", requested=False)) == "english")
+    check("guest can ask again", lang_of(tool(T2, "set_language", language="bengali", requested=True)) == "bengali")
+    check("unknown language refused", lang_of(tool(T2, "set_language", language="french", requested=True)) == "bengali")
+    r = post(f"/api/table/{T2}/language", {"language": "hindi"})
+    check("screen choice updates Maya's instructions", r["state"]["language"] == "hindi" and "table's language is HINDI" in r["instructions"])
+
     print("Noisy room filter")
     check("noise ignored", not any(waiter.is_meaningful_utterance(t) for t in ["え?", "uh", "hmm...", "", "."]))
     check("real speech kept", all(waiter.is_meaningful_utterance(t) for t in ["ok", "haan", "दो नान", "two naan please"]))

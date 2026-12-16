@@ -150,6 +150,19 @@ def _realtime_tools():
         },
         {
             "type": "function",
+            "name": "set_language",
+            "description": "Save the language Maya speaks at this table. Call when the guest asks for a language, or speaks a full sentence in a different supported language. Not for names, dish names or short words like ok / haan / hello.",
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "language": {"type": "string", "enum": list(prompts.SUPPORTED_RESPONSE_LANGUAGES)},
+                    "requested": {"type": "boolean", "description": "true if the guest asked for this language; false if they simply started speaking it"},
+                },
+                "required": ["language", "requested"],
+            },
+        },
+        {
+            "type": "function",
             "name": "confirm_order",
             "description": "Send the items not yet sent to the kitchen. Call ONLY after you have read the new items back to the customer and they said yes.",
             "parameters": {"type": "object", "properties": {}},
@@ -418,6 +431,19 @@ def execute_tool(name: str, arguments: dict, order: dict, table_number: int) -> 
         order_service.save_order(table_number, order)
         return f"Saved: {billing.party_summary(party) or 'nothing yet'}."
 
+    if name == "set_language":
+        lang = str(args.get("language") or "").lower().strip()
+        if lang not in prompts.SUPPORTED_RESPONSE_LANGUAGES:
+            return f"Language not changed. Supported: {', '.join(prompts.SUPPORTED_RESPONSE_LANGUAGES)}."
+        requested = args.get("requested") is True
+        current = order.get("language") or "english"
+        if order.get("language_locked") and not requested:
+            return f"Not changed: the guest asked for {current}. Keep replying in {current}."
+        order["language"] = lang
+        order["language_locked"] = requested
+        order_service.save_order(table_number, order)
+        return f"Language is now {lang}. Answer what the guest just said, in {lang}."
+
     if name == "confirm_order":
         pending = order_service.pending_items(order)
         if not pending:
@@ -601,6 +627,7 @@ def _get_static_instructions_prefix() -> str:
     - QUANTITIES: if a number isn't clearly tied to a dish (e.g. "five plates and two plates"), ask which dish each number is for before adding anything. If they don't say how many, propose a number that suits the party and confirm it ("For ten of you, shall I make it 20 naan?").
     - PORTIONS for groups (use the party size): a starter plate serves about 2–3, a curry about 2–3, rice about 2–3 per portion, breads about 2 per person, one drink per person. Mention it when the order looks too small or too big for the table.
     - Ignore anything that clearly isn't addressed to you: other people's conversations, a TV, fragments like "Possible." or "Here's one thing." Never add items, change the order or start a new topic because of such fragments; if unsure, just ask "Sorry, were you asking me something?"
+    - Guests often mispronounce dish names. If what they said sounds close to a dish you just named or one on the menu ("post-mortem murghi" = Panch Phoron Murghi Fry), treat it as that dish: say its name and answer about THAT dish. If two dishes could match, ask which one.
     - If you didn't catch what they said (noise, a short sound, mumbling, unclear words), never guess and never add anything — politely ask them to repeat ("Sorry, I didn't quite catch that?").
     - Call add_item exactly ONCE per dish per request, with the quantity they asked for. Never repeat a call you have already made.
     - When reading the order back, use the quantities and notes the tools returned. Never mention a spice level or note the guest didn't ask for.
@@ -747,21 +774,7 @@ def _get_dynamic_instructions_suffix(order: dict, table: int | None = None) -> s
         unavailable_note = "UNAVAILABLE RIGHT NOW (never recommend these): " + "; ".join(unavailable_list) + "."
     else:
         unavailable_note = "UNAVAILABLE RIGHT NOW: none."
-    response_lang = (order.get("language") or "english").lower().strip()
-    if response_lang not in prompts.SUPPORTED_RESPONSE_LANGUAGES:
-        response_lang = "english"
-    lang_rule = prompts._response_language_instruction(response_lang)
-    # Realtime-specific language behavior: mirror and persist the customer's spoken language.
-    # We cannot run our own language detector here (audio is handled fully by the Realtime API),
-    # so we instruct the model to take responsibility for language switching.
-    realtime_language_rule = (
-        "For this live voice session, treat the configured language above as the DEFAULT/FALLBACK only. "
-        "Actively detect which of English, Bengali, Hindi, Hinglish (Hindi+English mix), or Banglish (Bengali+English mix) "
-        "the customer is currently speaking. Always reply fully in the SAME language or mix as their most recent utterance. "
-        "Once the customer clearly switches to another of these languages or mixes, you MUST also switch and then continue "
-        "in that new language for this table until they change again. Do NOT revert back to pure English just because they "
-        "use a few English words inside a Bengali or Hindi sentence; mirror the dominant language of what they just said."
-    )
+    language_rules = prompts.language_rules(order.get("language"), bool(order.get("language_locked")))
     suggest_next = menu_helpers.get_suggest_next_course(order)
     current_ist = datetime.now(IST).strftime("%I:%M %p")  # e.g. 02:45 PM
     current_time_note = f"Current time in Indian Standard Time (IST): {current_ist}. When asked for the time, say this time in IST."
@@ -772,8 +785,7 @@ def _get_dynamic_instructions_suffix(order: dict, table: int | None = None) -> s
         f"{serving_time_note}\n\n"
         f"{unavailable_note}\n\n"
         f"{current_time_note}\n\n"
-        f"{lang_rule}\n\n"
-        f"{realtime_language_rule}"
+        f"{language_rules}"
     )
 
 

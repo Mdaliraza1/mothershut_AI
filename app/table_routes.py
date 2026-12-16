@@ -223,8 +223,10 @@ def set_language(table: int, choice: LanguageChoice):
     order = _load(table)
     if choice.language in prompts.SUPPORTED_RESPONSE_LANGUAGES:
         order["language"] = choice.language
+        # A tap picks the language to start in; Maya may still follow the guest if they speak another one.
+        order["language_locked"] = False
         order_service.save_order(table, order)
-    return table_state(table)
+    return {"state": table_state(table), "instructions": waiter.build_instructions(order, table)}
 
 
 # ---------- Kitchen display ----------
