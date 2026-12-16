@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Runtime data (orders, bills, kitchen tickets, staff requests, transcripts)
+orders/
+# Restaurant state edited in the app (settings, menu changes, invoice counter, waiting list). Back it up!
+data/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

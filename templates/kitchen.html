@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Kitchen</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+</head>
+<body class="ops" data-mark="{{ restaurant[:1] }}">
+  <header class="topbar ops-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <div>
+        <div class="brand-name">Kitchen</div>
+        <div class="brand-sub">{{ restaurant }} · Live orders</div>
+      </div>
+    </div>
+    <div class="ops-stats">
+      <span class="chip" id="countNew">0 new</span>
+      <span class="chip" id="countCooking">0 cooking</span>
+      <button class="btn btn-ghost ops-sound" id="stockBtn">🥘 <span>Stock</span></button>
+      <button class="btn btn-ghost ops-sound" id="soundBtn">🔔 <span>Enable sound</span></button>
+      <span class="ops-clock" id="clock"></span>
+    </div>
+  </header>
+
+  <main class="ops-wrap">
+    <section class="ops-col">
+      <h2 class="ops-section">New orders</h2>
+      <div class="ops-grid" id="colNew"></div>
+    </section>
+    <section class="ops-col">
+      <h2 class="ops-section">Cooking</h2>
+      <div class="ops-grid" id="colCooking"></div>
+    </section>
+    <section class="ops-col">
+      <h2 class="ops-section">Ready &amp; served</h2>
+      <div class="ops-grid" id="colReady"></div>
+    </section>
+  </main>
+
+  <script src="/static/staff/staff-common.js"></script>
+  <script>
+  (() => {
+    const { api, chime, enableSound, esc, age, startClock, toast, modal, live } = Staff;
+    const cols = { new: document.getElementById("colNew"), cooking: document.getElementById("colCooking"), ready: document.getElementById("colReady") };
+    const countNew = document.getElementById("countNew"), countCooking = document.getElementById("countCooking");
+    const soundBtn = document.getElementById("soundBtn");
+    let known = null, tickets = [];
+
+    // Next step for each status (CANCEL tickets only need acknowledging).
+    const NEXT = { new: ["cooking", "Start cooking"], cooking: ["ready", "Ready to serve"] };
+
+    function card(t, fresh) {
+      const a = age(t.time);
+      const cancel = t.kind === "CANCEL", remake = t.kind === "REMAKE";
+      const late = !cancel && ["new", "cooking"].includes(t.status) && a.mins >= 20;
+      let action = "";
+      if (cancel && t.status === "new") action = `<button class="btn btn-gold" data-id="${esc(t.id)}" data-status="done">Acknowledge</button>`;
+      else if (NEXT[t.status]) action = `<button class="btn btn-gold" data-id="${esc(t.id)}" data-status="${NEXT[t.status][0]}">${NEXT[t.status][1]}</button>`;
+      else if (t.status === "ready") action = `<div class="ops-note">Waiting for a waiter to serve</div>`;
+      else action = `<div class="ops-note ok">${cancel ? "Acknowledged" : "Served"} ✓</div>`;
+      const badge = cancel ? `<span class="badge red">CANCEL</span>` : remake ? `<span class="badge red">REMAKE · PRIORITY</span>` : `<span class="badge green">${t.status === "cooking" ? "COOKING" : "NEW"}</span>`;
+      return `
+        <article class="ticket ${cancel ? "cancel" : ""} ${remake ? "remake" : ""} ${["ready", "served", "done"].includes(t.status) ? "dim" : ""} ${fresh ? "fresh" : ""}">
+          <div class="t-head">
+            <div class="t-table">Table ${esc(t.table)}</div>
+            <div class="t-meta"><div class="t-age ${late ? "late" : ""}">${a.text}</div>${badge}</div>
+          </div>
+          ${t.guest ? `<div class="t-guest">${esc(t.guest)}</div>` : ""}
+          <ul class="t-items">
+            ${t.items.map((i) => `<li class="${i.rejected ? "rejected" : ""}"><span class="t-qty">${esc(i.qty)}×</span><div><div class="t-item-name">${esc(i.item)}</div>${i.notes ? `<div class="t-notes">⚠ ${esc(i.notes)}</div>` : ""}${i.rejected ? `<div class="t-rejected">Can't make: ${esc(i.rejected)}</div>` : ""}</div>${!cancel && !i.rejected && ["new", "cooking"].includes(t.status) ? `<button class="t-x" data-reject="${esc(t.id)}" data-item="${esc(i.item)}" title="Can't make this">✕</button>` : ""}</li>`).join("")}
+          </ul>
+          <div class="t-foot">${action}${!cancel && ["new", "cooking", "ready"].includes(t.status) ? `<button class="link-btn t-msg" data-note="${esc(t.id)}" data-table="${esc(t.table)}">Message table ${esc(t.table)}</button>` : ""}</div>
+        </article>`;
+    }
+
+    function render(fresh = new Set()) {
+      const group = { new: [], cooking: [], ready: [] };
+      for (const t of tickets) {
+        if (t.status === "new") group.new.push(t);
+        else if (t.status === "cooking") group.cooking.push(t);
+        else group.ready.push(t);
+      }
+      // Oldest first while waiting; remakes and cancellations jump the queue.
+      const prio = (t) => (t.kind === "NEW" ? 1 : 0);
+      group.new.sort((a, b) => prio(a) - prio(b) || a.time.localeCompare(b.time));
+      group.cooking.sort((a, b) => prio(a) - prio(b) || a.time.localeCompare(b.time));
+      group.ready = group.ready.filter((t) => t.status === "ready" || age(t.updated_at || t.time).mins < 30);
+      group.ready.sort((a, b) => (a.status === "ready" ? 0 : 1) - (b.status === "ready" ? 0 : 1) || (b.updated_at || "").localeCompare(a.updated_at || ""));
+      const empty = { new: "No new orders. They appear here automatically.", cooking: "Nothing cooking right now.", ready: "Nothing ready yet." };
+      for (const k of Object.keys(cols)) cols[k].innerHTML = group[k].length ? group[k].map((t) => card(t, fresh.has(t.id))).join("") : `<p class="ops-empty">${empty[k]}</p>`;
+      countNew.textContent = `${group.new.length} new`;
+      countCooking.textContent = `${group.cooking.length} cooking`;
+    }
+
+    function onTickets(list) {
+      tickets = list;
+      const fresh = new Set(known ? tickets.filter((t) => !known.has(t.id)).map((t) => t.id) : []);
+      if (fresh.size) chime(tickets.some((t) => fresh.has(t.id) && t.kind !== "NEW"));
+      known = new Set(tickets.map((t) => t.id));
+      render(fresh);
+    }
+    let feed = null;
+    const poll = () => feed && feed.refresh();
+
+    // Kitchen can't make a dish: it comes off the guest's order and bill, Maya apologises and suggests something else.
+    function rejectDialog(ticketId, item) {
+      const m = modal(`Can't make ${esc(item)}?`, `
+        <form class="form">
+          <label>Reason (Maya tells the guest)<input name="reason" value="It has run out" required></label>
+          <label class="check"><input type="checkbox" name="oos" checked> Mark ${esc(item)} out of stock for everyone</label>
+          <div class="form-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-gold">Remove from order</button></div>
+        </form>`);
+      m.el.querySelector("form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        try {
+          await api(`/api/kitchen/tickets/${encodeURIComponent(ticketId)}/reject`, { item, reason: f.reason.value, out_of_stock: f.oos.checked });
+          toast(`${item} removed — the guest is being told`);
+          m.close(); poll();
+        } catch (err) { toast(err.message); }
+      });
+    }
+
+    function noteDialog(ticketId, table) {
+      const m = modal(`Message table ${esc(table)}`, `
+        <form class="form">
+          <div class="chips">${["Your food will take about 10 more minutes", "Sorry for the wait — it's coming right up", "Your remake is on its way"].map((t) => `<button type="button" class="chip-btn">${t}</button>`).join("")}</div>
+          <label>Message (Maya passes it on)<input name="text" required></label>
+          <div class="form-actions"><button type="button" class="btn btn-ghost" data-close>Cancel</button><button class="btn btn-gold">Send</button></div>
+        </form>`);
+      const f = m.el.querySelector("form");
+      m.el.querySelectorAll(".chip-btn").forEach((b) => b.addEventListener("click", () => { f.text.value = b.textContent; }));
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        try { await api(`/api/kitchen/tickets/${encodeURIComponent(ticketId)}/note`, { text: f.text.value }); toast("Sent to the table"); m.close(); }
+        catch (err) { toast(err.message); }
+      });
+    }
+
+    // Stock: switch dishes off when they run out, back on when they're available again.
+    async function stockDialog() {
+      const m = modal("Stock", `<input class="form-search" placeholder="Search dishes" autocomplete="off"><div class="stock-list"></div>`, { wide: true });
+      const list = m.el.querySelector(".stock-list"), search = m.el.querySelector(".form-search");
+      let menu = await api("/api/kitchen/menu");
+      const draw = () => {
+        const q = search.value.trim().toLowerCase();
+        list.innerHTML = menu.map((c) => {
+          const items = c.items.filter((i) => !q || i.name.toLowerCase().includes(q));
+          if (!items.length) return "";
+          return `<h3 class="menu-cat">${esc(c.category)}</h3>` + items.map((i) => `
+            <div class="stock-row ${i.available ? "" : "off"}">
+              <span>${esc(i.name)}${i.count !== null && i.count !== undefined ? ` <small class="muted">· ${i.count} left today</small>` : ""}</span>
+              <button class="toggle-btn ${i.available ? "on" : ""}" data-stock="${esc(i.name)}" data-on="${i.available ? 1 : 0}">${i.available ? "In stock" : "Out of stock"}</button>
+            </div>`).join("");
+        }).join("") || `<p class="ops-empty">No dishes match.</p>`;
+      };
+      search.addEventListener("input", draw);
+      list.addEventListener("click", async (e) => {
+        const b = e.target.closest("[data-stock]");
+        if (!b) return;
+        b.disabled = true;
+        await api("/api/kitchen/menu/availability", { item: b.dataset.stock, available: b.dataset.on !== "1" });
+        menu = await api("/api/kitchen/menu");
+        draw();
+      });
+      draw();
+      search.focus();
+    }
+    document.getElementById("stockBtn").addEventListener("click", stockDialog);
+
+    document.addEventListener("click", async (e) => {
+      const rej = e.target.closest("[data-reject]");
+      if (rej) { rejectDialog(rej.dataset.reject, rej.dataset.item); return; }
+      const note = e.target.closest("[data-note]");
+      if (note) { noteDialog(note.dataset.note, note.dataset.table); return; }
+      const btn = e.target.closest("[data-id]");
+      if (!btn) return;
+      btn.disabled = true;
+      try { await api(`/api/kitchen/tickets/${encodeURIComponent(btn.dataset.id)}/status`, { status: btn.dataset.status }); }
+      finally { poll(); }
+    });
+    soundBtn.addEventListener("click", () => enableSound(soundBtn));
+
+    startClock(document.getElementById("clock"));
+
+    setInterval(() => render(), 30000);
+    // Updates arrive the moment anything changes; the 30 s re-render above only refreshes the "x min" ages.
+    live("/api/kitchen/tickets", "/api/kitchen/events", onTickets).then((f) => { feed = f; });
+  })();
+  </script>
+</body>
+</html>

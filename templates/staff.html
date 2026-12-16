@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Staff</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+</head>
+<body class="ops" data-mark="{{ restaurant[:1] }}">
+  <header class="topbar ops-bar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <div>
+        <div class="brand-name">Floor staff</div>
+        <div class="brand-sub">{{ restaurant }} · Table requests</div>
+      </div>
+    </div>
+    <div class="ops-stats">
+      <span class="chip" id="countOpen">0 waiting</span>
+      <button class="btn btn-ghost ops-sound" id="soundBtn">🔔 <span>Enable sound</span></button>
+      <span class="ops-clock" id="clock"></span>
+    </div>
+  </header>
+
+  <main class="ops-wrap">
+    <section class="ops-col">
+      <h2 class="ops-section">Needs attention</h2>
+      <div class="ops-grid" id="colOpen"></div>
+    </section>
+    <section class="ops-col">
+      <h2 class="ops-section">On it</h2>
+      <div class="ops-grid" id="colAck"></div>
+    </section>
+    <section class="ops-col">
+      <h2 class="ops-section">Done · last 30 min</h2>
+      <div class="ops-grid" id="colDone"></div>
+    </section>
+  </main>
+
+  <script src="/static/staff/staff-common.js"></script>
+  <script>
+  (() => {
+    const { api, chime, enableSound, esc, age, startClock, live } = Staff;
+    const cols = { open: document.getElementById("colOpen"), ack: document.getElementById("colAck"), done: document.getElementById("colDone") };
+    const countOpen = document.getElementById("countOpen");
+    const soundBtn = document.getElementById("soundBtn");
+    let known = null, requests = [];
+
+    const TYPES = {
+      serve: ["🍽", "Serve food", "green"],
+      payment: ["💳", "Payment", "gold"],
+      water: ["💧", "Water", ""],
+      cutlery: ["🍴", "Cutlery & napkins", ""],
+      cleaning: ["🧽", "Clean the table", ""],
+      assistance: ["🙋", "Needs help", ""],
+      chase: ["⏱", "Chase the kitchen", "red"],
+      complaint: ["⚠", "Complaint", "red"],
+      manager: ["★", "Manager needed", "red"],
+    };
+    const URGENT = new Set(["manager", "complaint", "chase"]);
+
+    function card(r, fresh) {
+      const [icon, label, tone] = TYPES[r.type] || TYPES.assistance;
+      const a = age(r.time);
+      const doneLabel = r.type === "payment" ? "Payment received" : r.type === "serve" ? "Served" : "Done";
+      let actions = "";
+      if (r.status === "open") actions = `<button class="btn btn-ghost" data-id="${esc(r.id)}" data-status="ack">On my way</button>`;
+      if (r.status !== "done") actions += `<button class="btn btn-gold" data-id="${esc(r.id)}" data-status="done" ${r.type === "payment" ? 'data-confirm="1"' : ""}>${doneLabel}</button>`;
+      else actions = `<div class="ops-note ok">${doneLabel} ✓</div>`;
+      return `
+        <article class="ticket req ${tone} ${r.status === "done" ? "dim" : ""} ${fresh ? "fresh" : ""}">
+          <div class="t-head">
+            <div class="t-table">Table ${esc(r.table)}</div>
+            <div class="t-meta"><div class="t-age ${r.status !== "done" && a.mins >= 5 ? "late" : ""}">${a.text}</div><span class="badge ${tone || "plain"}">${icon} ${label}</span></div>
+          </div>
+          ${r.guest ? `<div class="t-guest">${esc(r.guest)}</div>` : ""}
+          <p class="req-msg">${esc(r.message)}</p>
+          <div class="t-foot req-actions">${actions}</div>
+        </article>`;
+    }
+
+    function render(fresh = new Set()) {
+      const by = { open: [], ack: [], done: [] };
+      requests.forEach((r) => by[r.status]?.push(r));
+      // Urgent first, then oldest first.
+      const order = (a, b) => (URGENT.has(b.type) - URGENT.has(a.type)) || a.time.localeCompare(b.time);
+      by.open.sort(order); by.ack.sort(order);
+      by.done.sort((a, b) => (b.done_at || "").localeCompare(a.done_at || ""));
+      const empty = { open: "All tables are happy.", ack: "Nothing in progress.", done: "Nothing finished recently." };
+      for (const k of Object.keys(cols)) cols[k].innerHTML = by[k].length ? by[k].map((r) => card(r, fresh.has(r.id))).join("") : `<p class="ops-empty">${empty[k]}</p>`;
+      countOpen.textContent = `${by.open.length} waiting`;
+    }
+
+    function onRequests(list) {
+      {
+        requests = list;
+        // A repeated request (e.g. water again) keeps its id but gets a new time, so track id+time.
+        const keys = new Set(requests.filter((r) => r.status === "open").map((r) => r.id + r.time));
+        const fresh = new Set(known ? requests.filter((r) => r.status === "open" && !known.has(r.id + r.time)).map((r) => r.id) : []);
+        if (fresh.size) chime(requests.some((r) => fresh.has(r.id) && URGENT.has(r.type)));
+        known = keys;
+        render(fresh);
+      }
+    }
+    let feed = null;
+    const poll = () => feed && feed.refresh();
+
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("[data-id]");
+      if (!btn) return;
+      if (btn.dataset.confirm && !confirm("Confirm the payment has been received? This closes the table.")) return;
+      btn.disabled = true;
+      try { await api(`/api/staff/requests/${encodeURIComponent(btn.dataset.id)}/status`, { status: btn.dataset.status }); }
+      finally { poll(); }
+    });
+    soundBtn.addEventListener("click", () => enableSound(soundBtn));
+
+    startClock(document.getElementById("clock"));
+
+    setInterval(() => render(), 30000);
+    live("/api/staff/requests", "/api/staff/events", onRequests).then((f) => { feed = f; });
+  })();
+  </script>
+</body>
+</html>

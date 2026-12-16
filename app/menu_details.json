@@ -1,0 +1,1292 @@
+{
+  "Tandoori Mushroom": {
+    "description": "Marinated mushrooms grilled in a tandoor, infused with aromatic spices and yogurt.",
+    "spice": 2,
+    "visual": "Charred, juicy mushrooms on a skewer, garnished with lemon wedges and fresh herbs."
+  },
+  "Methi Makai Seekh": {
+    "description": "Spiced corn and fenugreek skewers, grilled to perfection and served with mint chutney.",
+    "spice": 1,
+    "visual": "Vibrant green and yellow skewers presented on a rustic wooden board, garnished with fresh mint."
+  },
+  "Honey Black Pepper Crispy Potato": {
+    "description": "Crispy potato bites tossed in honey and black pepper, offering a sweet and spicy flavor.",
+    "spice": 1,
+    "visual": "Golden crispy potatoes drizzled with honey, sprinkled with black pepper, served in a rustic bowl."
+  },
+  "Paneer Tikka": {
+    "description": "Marinated paneer cubes grilled with bell peppers and onions, served with mint chutney.",
+    "spice": 2,
+    "visual": "Colorful skewers of paneer and vegetables, garnished with lemon wedges and fresh herbs."
+  },
+  "French Fries": {
+    "description": "Crispy, golden fries seasoned with a hint of salt, perfect for dipping.",
+    "spice": 0,
+    "visual": "A generous serving of golden fries in a chic metal basket, paired with a dipping sauce."
+  },
+  "Crispy Honey Mushroom": {
+    "description": "Crispy fried mushrooms tossed in a sweet honey glaze, garnished with sesame seeds.",
+    "spice": 0,
+    "visual": "Crispy mushrooms glistening with honey, sprinkled with sesame seeds, served on a stylish plate."
+  },
+  "Mexican Nachos": {
+    "description": "Crispy tortilla chips topped with cheese, jalapeños, and served with salsa.",
+    "spice": 1,
+    "visual": "A colorful platter of nachos layered with melted cheese, jalapeños, and fresh salsa."
+  },
+  "Crackling Corn": {
+    "description": "Crispy corn kernels seasoned with spices, offering a delightful crunch in every bite.",
+    "spice": 1,
+    "visual": "A vibrant bowl of golden corn, garnished with fresh herbs and a sprinkle of spices."
+  },
+  "Chicken Lollipop (6 pcs)": {
+    "description": "Tender chicken wings marinated in spices, fried until crispy and served on a stick.",
+    "spice": 2,
+    "visual": "Golden-brown lollipops with a crispy exterior, garnished with fresh cilantro and served on a wooden platter."
+  },
+  "Chicken Tikka (6 pcs)": {
+    "description": "Succulent chicken pieces marinated in yogurt and spices, grilled to perfection over charcoal.",
+    "spice": 2,
+    "visual": "Vibrant orange chicken pieces, charred edges, served on a sizzling platter with onion rings and lemon wedges."
+  },
+  "Chicken Seekh Kebab (8 pcs)": {
+    "description": "Minced chicken blended with aromatic spices, shaped onto skewers and grilled until juicy.",
+    "spice": 2,
+    "visual": "Golden-brown kebabs served on a bed of fresh greens, garnished with mint chutney and sliced onions."
+  },
+  "Crispy Chicken Drumstick": {
+    "description": "Marinated chicken drumsticks coated in a spiced batter and deep-fried until crispy.",
+    "spice": 1,
+    "visual": "Crunchy, golden drumsticks arranged on a slate plate, accompanied by a tangy dipping sauce and fresh herbs."
+  },
+  "Chilli Chicken Dry": {
+    "description": "Stir-fried chicken tossed with bell peppers, onions, and a spicy soy sauce glaze.",
+    "spice": 3,
+    "visual": "Vibrant red and green stir-fry, garnished with sesame seeds and served in a deep bowl."
+  },
+  "Thai Chicken Tikka (6 pcs)": {
+    "description": "Chicken marinated in Thai spices and coconut milk, grilled for a fragrant, flavorful bite.",
+    "spice": 1,
+    "visual": "Tender chicken pieces with a light golden hue, garnished with fresh basil and served on a bamboo skewer."
+  },
+  "Harissa Chicken Skewer": {
+    "description": "Chicken marinated in spicy harissa paste, grilled for a smoky, aromatic flavor.",
+    "spice": 3,
+    "visual": "Charred chicken skewers with a fiery red hue, served with a side of yogurt sauce and fresh herbs."
+  },
+  "Murghi Poti Bhaja Kebab": {
+    "description": "Bengali-style chicken kebabs, marinated and shallow-fried for a crispy, flavorful finish.",
+    "spice": 2,
+    "visual": "Crispy, golden-brown patties arranged on a banana leaf, garnished with sliced cucumbers and lemon wedges."
+  },
+  "Panch Phoron Murghi Fry": {
+    "description": "Chicken marinated with Bengali five-spice blend, pan-fried for a fragrant, savory dish.",
+    "spice": 1,
+    "visual": "Golden, spice-crusted chicken pieces served on a rustic plate, garnished with fresh coriander and lime."
+  },
+  "Fish Finger (4 pcs)": {
+    "description": "Tender fish fillets coated in spiced breadcrumbs, deep-fried until golden.",
+    "spice": 1,
+    "visual": "Golden-brown fingers on a white plate, garnished with fresh cilantro and lemon wedges."
+  },
+  "Fish Cutlet": {
+    "description": "Minced fish mixed with spices and herbs, shaped into patties and pan-fried.",
+    "spice": 2,
+    "visual": "Crispy, golden cutlet served on a banana leaf, adorned with tangy tamarind sauce."
+  },
+  "Fish Fry": {
+    "description": "Marinated fish fillets, lightly battered and fried to a crispy finish.",
+    "spice": 1,
+    "visual": "Crispy fish garnished with lemon slices and fresh mint, served on a rustic wooden board."
+  },
+  "Garlic Pepper Fish": {
+    "description": "Fish fillets sautéed with garlic and pepper, creating a fragrant, savory dish.",
+    "spice": 2,
+    "visual": "Sautéed fish glistening with garlic bits, served in a vibrant red bowl with green chilies."
+  },
+  "Chilli Fish Dry": {
+    "description": "Stir-fried fish tossed with spicy chili sauce and aromatic herbs.",
+    "spice": 3,
+    "visual": "Dark, glossy fish pieces scattered with bright red chilies and green onions on a white plate."
+  },
+  "Boneless Fish Cutlet": {
+    "description": "Flaky fish mixed with spices, formed into boneless patties and pan-fried.",
+    "spice": 1,
+    "visual": "Golden cutlet on a slate plate, garnished with a sprig of parsley and a side of chutney."
+  },
+  "Chilli Crab": {
+    "description": "Crab cooked in a spicy chili sauce, bursting with flavor and aroma.",
+    "spice": 3,
+    "visual": "Bright red crab pieces in a rich, glossy sauce, served in a deep bowl with cilantro."
+  },
+  "Chingri Cutlet (2 pcs)": {
+    "description": "Shrimp blended with spices, shaped into patties and shallow-fried until crisp.",
+    "spice": 2,
+    "visual": "Two golden shrimp cutlets on a banana leaf, garnished with sliced cucumbers and mint chutney."
+  },
+  "Honey Glazed Fresh Chilli Prawn": {
+    "description": "Prawns sautéed in a honey-chili glaze, creating a sweet and spicy treat.",
+    "spice": 1,
+    "visual": "Glazed prawns glistening with honey, served on a white plate with sesame seeds and green onions."
+  },
+  "Mutton Chelo Kebab": {
+    "description": "Grilled mutton kebabs served with fragrant basmati rice and a side of spiced butter.",
+    "spice": 1,
+    "visual": "A vibrant plate featuring mutton kebabs atop fluffy rice, drizzled with butter and herbs."
+  },
+  "Clear Soup": {
+    "description": "A light broth infused with aromatic herbs and seasonal vegetables.",
+    "spice": 0,
+    "visual": "Translucent golden liquid with vibrant green herbs, served in a delicate white bowl."
+  },
+  "Hot & Sour Soup": {
+    "description": "A tangy and spicy broth with mushrooms, tofu, and a hint of black pepper.",
+    "spice": 2,
+    "visual": "Deep brown soup with flecks of white tofu and vibrant green scallions, garnished with cilantro."
+  },
+  "Manchow Soup": {
+    "description": "A spicy Indo-Chinese soup with crispy noodles, vegetables, and a touch of soy sauce.",
+    "spice": 2,
+    "visual": "Thick, dark broth topped with golden fried noodles and colorful diced vegetables in a bowl."
+  },
+  "Lemon Coriander Soup": {
+    "description": "A refreshing soup with zesty lemon, fresh coriander, and a medley of vegetables.",
+    "spice": 1,
+    "visual": "Bright yellow-green soup garnished with fresh coriander leaves, served in a clear glass bowl."
+  },
+  "Cream of Spinach Soup": {
+    "description": "A rich and creamy soup made with pureed spinach and a hint of garlic.",
+    "spice": 0,
+    "visual": "Velvety green soup drizzled with cream and topped with a sprinkle of nutmeg in a rustic bowl."
+  },
+  "Sweet Corn Soup": {
+    "description": "A smooth and sweet corn puree enriched with cream and spices.",
+    "spice": 0,
+    "visual": "Pale yellow soup with whole corn kernels and a swirl of cream, served in a deep bowl."
+  },
+  "Tom Kha Soup": {
+    "description": "A fragrant Thai-inspired coconut soup with mushrooms, lemongrass, and galangal.",
+    "spice": 1,
+    "visual": "Creamy white soup with floating herbs, mushrooms, and a slice of lime in a traditional bowl."
+  },
+  "Plain Dosa": {
+    "description": "Crispy, golden-brown rice and lentil crepe, served with coconut chutney and sambar.",
+    "spice": 0,
+    "visual": "Thin, golden crepe with a slight sheen, accompanied by vibrant green chutney and rich brown sambar."
+  },
+  "Masala Dosa": {
+    "description": "Crispy dosa filled with spiced potato mash, served with chutney and sambar.",
+    "spice": 1,
+    "visual": "Golden dosa folded over a vibrant yellow potato filling, garnished with fresh cilantro and served with chutney."
+  },
+  "Butter Masala Dosa": {
+    "description": "Crispy dosa generously spread with butter and filled with spiced potato, served with chutney.",
+    "spice": 1,
+    "visual": "Golden dosa glistening with melted butter, filled with yellow potato, served with a side of green chutney."
+  },
+  "Open Dosa": {
+    "description": "Crispy dosa topped with a medley of vegetables and spices, served with chutney.",
+    "spice": 1,
+    "visual": "Crispy dosa topped with colorful sautéed vegetables, garnished with fresh herbs, served on a banana leaf."
+  },
+  "Thatte Idli": {
+    "description": "Thick, fluffy rice cakes steamed to perfection, served with coconut chutney and sambar.",
+    "spice": 0,
+    "visual": "Round, thick idlis with a soft texture, served on a banana leaf alongside green chutney and sambar."
+  },
+  "Plain Appam": {
+    "description": "Soft, bowl-shaped rice pancakes with a lacy edge, served with coconut milk.",
+    "spice": 0,
+    "visual": "White, fluffy appam with a lacy rim, served in a traditional bowl with creamy coconut milk."
+  },
+  "Cheese Flat Appam": {
+    "description": "Lacy rice pancake filled with melted cheese, served with coconut chutney.",
+    "spice": 0,
+    "visual": "Golden-brown appam with a crispy edge, oozing melted cheese, garnished with fresh herbs."
+  },
+  "Paneer Butter Masala": {
+    "description": "Paneer cubes simmered in a rich tomato-based gravy with butter and cream.",
+    "spice": 1,
+    "visual": "Vibrant orange gravy with white paneer cubes, garnished with fresh coriander, served in a copper bowl."
+  },
+  "Paneer Makhani": {
+    "description": "Paneer cooked in a smooth, buttery tomato sauce with a hint of sweetness.",
+    "spice": 1,
+    "visual": "Creamy orange sauce enveloping soft paneer, topped with a swirl of cream, served in a white bowl."
+  },
+  "Mixed Veg": {
+    "description": "Seasonal vegetables sautéed with spices, creating a vibrant, wholesome dish.",
+    "spice": 1,
+    "visual": "Colorful medley of vegetables, garnished with fresh herbs, served in a rustic clay pot."
+  },
+  "Chana Masala": {
+    "description": "Chickpeas cooked in a spicy tomato and onion gravy, infused with aromatic spices.",
+    "spice": 2,
+    "visual": "Golden chickpeas in a thick, spicy sauce, garnished with onions and coriander, served in a bowl."
+  },
+  "Paneer Chettinad": {
+    "description": "Paneer cooked in a spicy, aromatic Chettinad sauce with coconut and roasted spices.",
+    "spice": 3,
+    "visual": "Dark, rich sauce with paneer cubes, garnished with fresh curry leaves, served in a traditional bowl."
+  },
+  "Mixed Vegetable Chettinad": {
+    "description": "A variety of vegetables cooked in a spicy Chettinad sauce with coconut and spices.",
+    "spice": 3,
+    "visual": "Colorful vegetables in a dark, aromatic sauce, garnished with coconut flakes, served in a clay pot."
+  },
+  "Karai Shuti Dhoka (4 pcs)": {
+    "description": "Fried lentil cakes stuffed with spiced peas, served with a tangy sauce.",
+    "spice": 1,
+    "visual": "Four golden-brown cakes on a leaf plate, garnished with green chilies and coriander."
+  },
+  "Mochar Ghonto": {
+    "description": "Banana flower cooked with spices and coconut, a traditional Bengali delicacy.",
+    "spice": 1,
+    "visual": "A fragrant mixture with a golden hue, garnished with coconut, served in a traditional bowl."
+  },
+  "Narkel Diye Lau Ghonto": {
+    "description": "Bottle gourd cooked with coconut and spices, a comforting Bengali dish.",
+    "spice": 0,
+    "visual": "Light green dish with coconut flakes, garnished with coriander, served in a rustic bowl."
+  },
+  "Potol Sorshe Narkel": {
+    "description": "Pointed gourd cooked in a mustard-coconut sauce, a classic Bengali preparation.",
+    "spice": 1,
+    "visual": "Bright yellow sauce with green gourd pieces, garnished with mustard seeds, served in a clay dish."
+  },
+  "Rajbarir Chhanar Dalna": {
+    "description": "Cottage cheese balls simmered in a mildly spiced tomato gravy, a royal Bengali dish.",
+    "spice": 1,
+    "visual": "Soft cheese balls in a rich red gravy, garnished with coriander, served in a traditional bowl."
+  },
+  "Dodosh Shukto": {
+    "description": "A medley of vegetables in a bitter-sweet mustard sauce, a traditional Bengali dish.",
+    "spice": 1,
+    "visual": "Colorful assortment of vegetables in a mustard sauce, garnished with mustard oil, served in a bowl."
+  },
+  "Aloo Hing Posto": {
+    "description": "Potatoes cooked with poppy seeds and asafoetida, a comforting Bengali dish.",
+    "spice": 0,
+    "visual": "Creamy white dish with potato chunks, garnished with poppy seeds, served in a clay bowl."
+  },
+  "Reshmi Makai Hara Bhara": {
+    "description": "Creamy corn and spinach mixture, delicately spiced and blended to perfection.",
+    "spice": 1,
+    "visual": "Vibrant green puree with corn kernels, garnished with cream, served in a white bowl."
+  },
+  "Methi Matar Malai": {
+    "description": "Fenugreek and peas cooked in a creamy sauce, offering a rich flavor profile.",
+    "spice": 1,
+    "visual": "Creamy green dish with peas, garnished with fenugreek leaves, served in a traditional bowl."
+  },
+  "Exotic Veg Choice Sauce": {
+    "description": "A selection of seasonal vegetables in a chef's special sauce, bursting with flavor.",
+    "spice": 1,
+    "visual": "Colorful vegetables in a glossy sauce, garnished with herbs, served in a modern dish."
+  },
+  "Kadai Paneer Kali Mirch": {
+    "description": "Paneer cubes cooked with black pepper and bell peppers in a spicy gravy.",
+    "spice": 2,
+    "visual": "Rich brown gravy with paneer and colorful peppers, garnished with coriander, served in a kadai."
+  },
+  "Baby Corn Mushroom Broccoli Style": {
+    "description": "Stir-fried baby corn, mushrooms, and broccoli in a savory sauce, a healthy delight.",
+    "spice": 1,
+    "visual": "Colorful stir-fry with vibrant greens and yellows, garnished with sesame seeds, served in a bowl."
+  },
+  "Corn & Paneer in Hot Garlic Sauce": {
+    "description": "Sweet corn and paneer tossed in a spicy garlic sauce, offering a bold flavor.",
+    "spice": 2,
+    "visual": "Vibrant red sauce with corn and paneer, garnished with green chilies, served in a modern dish."
+  },
+  "Mushroom Do Pyaza": {
+    "description": "Mushrooms cooked with double the onions and spices, creating a rich, flavorful dish.",
+    "spice": 1,
+    "visual": "Brown mushroom and onion mix, garnished with coriander, served in a traditional bowl."
+  },
+  "Aam Kasundi Bhendi": {
+    "description": "Okra cooked with tangy mango mustard sauce, a delightful Bengali twist.",
+    "spice": 1,
+    "visual": "Bright green okra in a yellow sauce, garnished with mustard seeds, served in a clay dish."
+  },
+  "Chicken Chap Half": {
+    "description": "Tender chicken marinated in spices, grilled and served with a tangy mint chutney.",
+    "spice": 2,
+    "visual": "Golden-brown grilled chicken on a white plate, garnished with fresh mint and lemon wedges."
+  },
+  "Chicken Chap Full": {
+    "description": "Whole chicken marinated in aromatic spices, grilled and accompanied by tangy mint chutney.",
+    "spice": 2,
+    "visual": "A beautifully grilled whole chicken, golden and glistening, served on a rustic platter with herbs."
+  },
+  "Chilli Chicken Gravy": {
+    "description": "Crispy chicken pieces tossed in a spicy, tangy sauce with bell peppers and onions.",
+    "spice": 3,
+    "visual": "Vibrant red and green sauce coating golden chicken, served in a deep bowl, garnished with cilantro."
+  },
+  "Hot Garlic Chicken": {
+    "description": "Succulent chicken stir-fried with garlic, soy sauce, and a blend of spices.",
+    "spice": 2,
+    "visual": "Shiny, dark brown chicken pieces with garlic bits, served in a sleek black bowl, garnished with scallions."
+  },
+  "Chicken Bharta": {
+    "description": "Smoky, spiced shredded chicken mixed with onions, green chilies, and coriander.",
+    "spice": 1,
+    "visual": "A mound of vibrant orange shredded chicken in a traditional bowl, garnished with fresh coriander."
+  },
+  "Pomfret Masala": {
+    "description": "Pan-seared pomfret coated in aromatic spices and served with a tangy onion chutney.",
+    "spice": 2,
+    "visual": "Golden-brown fillet with a vibrant red onion chutney, garnished with fresh cilantro on a white plate."
+  },
+  "Pomfret Sorishe Bata": {
+    "description": "Pomfret cooked in a mustard paste, delivering a rich and nutty flavor.",
+    "spice": 2,
+    "visual": "Bright yellow mustard sauce enveloping the fish, garnished with mustard seeds, served in a traditional bowl."
+  },
+  "Aleppy Pomfret Curry": {
+    "description": "Pomfret simmered in a coconut milk curry with spices from Kerala.",
+    "spice": 1,
+    "visual": "Creamy white curry with green chilies and curry leaves, served in a rustic earthen pot."
+  },
+  "Pomfret Aam Kasundi / Komola Curry": {
+    "description": "Pomfret in a tangy mango and orange mustard sauce, a refreshing delight.",
+    "spice": 2,
+    "visual": "Vibrant orange sauce with chunks of mango, garnished with coriander, served on a decorative plate."
+  },
+  "Whole Bhetki Masala": {
+    "description": "Whole bhetki marinated in spices, roasted to perfection for a smoky flavor.",
+    "spice": 2,
+    "visual": "Golden-brown whole fish garnished with lemon slices and fresh herbs, presented on a large platter."
+  },
+  "Whole Bhetki Tomato Jhal": {
+    "description": "Whole bhetki cooked in a spicy tomato gravy, offering a tangy and savory experience.",
+    "spice": 3,
+    "visual": "Vibrant red tomato sauce covering the fish, garnished with green chilies, served in a deep dish."
+  },
+  "Whole Bhetki Aam Kasundi / Sorshe Jhal": {
+    "description": "Whole bhetki in a zesty mango and mustard sauce, bursting with flavor.",
+    "spice": 2,
+    "visual": "Bright yellow sauce with mango pieces, garnished with mustard seeds, served on a traditional plate."
+  },
+  "Chingri Malai Curry (100g)": {
+    "description": "Succulent prawns cooked in a rich coconut milk gravy with aromatic spices.",
+    "spice": 1,
+    "visual": "Creamy curry with pink prawns, garnished with fresh coriander, served in a bowl with rice."
+  },
+  "Chingri Sorshe Bhapa": {
+    "description": "Steamed prawns in a mustard sauce, delivering a bold and tangy flavor.",
+    "spice": 2,
+    "visual": "Prawns coated in a yellow mustard paste, garnished with green chilies, served in a banana leaf."
+  },
+  "Kancha Lanka Chingri": {
+    "description": "Prawns stir-fried with green chilies and spices for a fiery kick.",
+    "spice": 3,
+    "visual": "Brightly colored prawns with green chilies, garnished with coriander, served on a rustic plate."
+  },
+  "Prawn Choice of Sauce": {
+    "description": "Prawns served with your choice of sauce: garlic butter, curry, or chili.",
+    "spice": 1,
+    "visual": "Prawns glistening in sauce, garnished with herbs, served on a sleek white platter."
+  },
+  "Royalae Padu": {
+    "description": "A royal dish of prawns cooked with spices and coconut, inspired by Mughlai flavors.",
+    "spice": 1,
+    "visual": "Rich, creamy curry with large prawns, garnished with fried onions, served in a decorative bowl."
+  },
+  "Malabar Prawn": {
+    "description": "Prawns cooked in a spicy Malabari coconut curry, rich in flavor and aroma.",
+    "spice": 2,
+    "visual": "Creamy coconut curry with pink prawns, garnished with curry leaves, served in a traditional vessel."
+  },
+  "Crab Masala Whole": {
+    "description": "Whole crab cooked in a spicy masala, offering a robust seafood experience.",
+    "spice": 3,
+    "visual": "Bright red crab in thick masala, garnished with fresh herbs, served on a large platter."
+  },
+  "Kanra Aam Kasundi Whole": {
+    "description": "Whole kanra crab in a tangy mango mustard sauce, a true delicacy.",
+    "spice": 2,
+    "visual": "Crab in vibrant yellow sauce with mango pieces, garnished with coriander, served in a large bowl."
+  },
+  "Pabda Tomato Jhal": {
+    "description": "Pabda fish cooked in a spicy tomato gravy, balancing tanginess and heat.",
+    "spice": 2,
+    "visual": "Red tomato gravy with pabda fish, garnished with green chilies, served in a deep dish."
+  },
+  "Pabda Lanka Achar": {
+    "description": "Pabda fish marinated in a spicy pickling mix, delivering bold flavors.",
+    "spice": 3,
+    "visual": "Pabda fish with a vibrant red pickle sauce, garnished with mustard seeds, served on a plate."
+  },
+  "Pabda Tel Jhol": {
+    "description": "Pabda fish simmered in a light oil-based gravy with spices and vegetables.",
+    "spice": 1,
+    "visual": "Light golden broth with pabda and vegetables, garnished with coriander, served in a bowl."
+  },
+  "Pabda Sorse Bata": {
+    "description": "Pabda fish cooked in a mustard paste, offering a rich and nutty flavor.",
+    "spice": 2,
+    "visual": "Yellow mustard sauce enveloping the fish, garnished with mustard seeds, served in a traditional bowl."
+  },
+  "Ilish Macher Matha Diye Kochu Shaag": {
+    "description": "Ilish head cooked with colocasia leaves, creating a unique and flavorful dish.",
+    "spice": 1,
+    "visual": "Green colocasia leaves with fish head, garnished with spices, served in a rustic bowl."
+  },
+  "Ilish Kalo Jeere Begun Diye Jhol": {
+    "description": "Ilish fish cooked with eggplant and black cumin, offering a traditional Bengali taste.",
+    "spice": 2,
+    "visual": "Dark sauce with fish and eggplant, garnished with cilantro, served in a deep dish."
+  },
+  "Ilish Paturi": {
+    "description": "Ilish fish marinated in spices, wrapped in banana leaves and steamed for flavor.",
+    "spice": 1,
+    "visual": "Banana leaf parcel with a hint of green, garnished with chili, served on a plate."
+  },
+  "Ilish Bhapa": {
+    "description": "Ilish fish steamed with mustard and spices, preserving its delicate flavor.",
+    "spice": 2,
+    "visual": "Steamed fish with a yellow mustard sauce, garnished with green chilies, served in a traditional bowl."
+  },
+  "Mutton Keema Masala": {
+    "description": "Finely minced mutton cooked with spices, tomatoes, and peas for a rich, savory flavor.",
+    "spice": 2,
+    "visual": "A vibrant mix of green peas and minced mutton in a deep red sauce, garnished with fresh cilantro, served in a traditional bowl."
+  },
+  "Champaran Mutton": {
+    "description": "Slow-cooked mutton in a spicy mustard and poppy seed sauce, inspired by Bihar's culinary heritage.",
+    "spice": 3,
+    "visual": "Tender mutton pieces in a creamy yellow sauce, garnished with sliced green chilies, served on a rustic plate."
+  },
+  "Kosha Mangsho Special": {
+    "description": "Bengali-style mutton curry, slow-cooked with aromatic spices and caramelized onions for depth.",
+    "spice": 2,
+    "visual": "Rich, dark brown curry with tender mutton chunks, garnished with fried onions and coriander, served in a traditional earthen pot."
+  },
+  "Steamed Rice": {
+    "description": "Fluffy, perfectly steamed basmati rice, served as a classic accompaniment.",
+    "spice": 0,
+    "visual": "White, fluffy grains served in a simple bowl, garnished with a sprig of cilantro."
+  },
+  "Jeera Rice": {
+    "description": "Fragrant basmati rice tempered with cumin seeds and aromatic spices.",
+    "spice": 1,
+    "visual": "Golden-brown rice flecked with cumin seeds, served in a traditional Indian bowl."
+  },
+  "Fried Rice Veg": {
+    "description": "Stir-fried rice with seasonal vegetables and a blend of spices.",
+    "spice": 1,
+    "visual": "Colorful mix of vegetables in golden rice, served in a deep plate with a sprinkle of spring onions."
+  },
+  "Fried Rice Chicken": {
+    "description": "Stir-fried rice with tender chicken pieces and vibrant vegetables.",
+    "spice": 1,
+    "visual": "Savory rice with chunks of chicken and colorful vegetables, garnished with coriander in a deep bowl."
+  },
+  "Hakka Noodles Veg": {
+    "description": "Wok-tossed noodles with crisp vegetables and Asian seasonings.",
+    "spice": 1,
+    "visual": "Long, glossy noodles with vibrant veggies, served in a wide bowl, garnished with sesame seeds."
+  },
+  "Hakka Noodles Chicken": {
+    "description": "Wok-tossed noodles with tender chicken and fresh vegetables.",
+    "spice": 1,
+    "visual": "Glossy noodles intertwined with chicken and colorful vegetables, served in a deep bowl, garnished with spring onions."
+  },
+  "Chingri Morich Polao": {
+    "description": "Fragrant basmati rice cooked with succulent prawns and aromatic spices.",
+    "spice": 2,
+    "visual": "Golden rice with pink prawns, garnished with fried onions and fresh cilantro in a traditional bowl."
+  },
+  "Thai Rice Veg": {
+    "description": "Fragrant jasmine rice stir-fried with mixed vegetables and Thai spices.",
+    "spice": 1,
+    "visual": "Fluffy rice with vibrant vegetables, garnished with lime wedges, served in a colorful bowl."
+  },
+  "Thai Rice Egg": {
+    "description": "Stir-fried jasmine rice with eggs and seasonal vegetables, infused with Thai flavors.",
+    "spice": 1,
+    "visual": "Golden rice with scrambled eggs and colorful veggies, garnished with cilantro in a deep bowl."
+  },
+  "Thai Rice Chicken": {
+    "description": "Jasmine rice stir-fried with tender chicken and a medley of vegetables.",
+    "spice": 1,
+    "visual": "Fluffy rice with chicken pieces and vibrant veggies, served in a wide bowl, garnished with lime."
+  },
+  "Chilli Garlic Noodles Veg": {
+    "description": "Spicy noodles tossed with garlic, chilies, and fresh vegetables.",
+    "spice": 2,
+    "visual": "Red-tinted noodles with garlic and vibrant vegetables, garnished with chili flakes in a deep bowl."
+  },
+  "Chilli Garlic Noodles Chicken": {
+    "description": "Spicy noodles stir-fried with garlic, chilies, and tender chicken pieces.",
+    "spice": 2,
+    "visual": "Red-hued noodles with chicken and colorful veggies, garnished with chili flakes in a wide bowl."
+  },
+  "Cantonese Noodles Veg": {
+    "description": "Wok-fried noodles with a mix of vegetables and Cantonese sauces.",
+    "spice": 1,
+    "visual": "Glossy noodles with vibrant vegetables, served in a deep bowl, garnished with sesame seeds."
+  },
+  "Singapore Noodles Veg": {
+    "description": "Curried rice noodles stir-fried with vegetables and aromatic spices.",
+    "spice": 2,
+    "visual": "Yellow noodles with colorful vegetables, garnished with cilantro in a traditional bowl."
+  },
+  "American Chopsuey Veg": {
+    "description": "Crispy noodles topped with a medley of vegetables in a tangy sauce.",
+    "spice": 1,
+    "visual": "Crispy noodles layered with vibrant vegetables and sauce, served in a deep plate."
+  },
+  "American Chopsuey Chicken": {
+    "description": "Crispy noodles topped with tender chicken and a medley of vegetables in sauce.",
+    "spice": 1,
+    "visual": "Crispy noodles with chicken and colorful vegetables, served in a deep plate, garnished with spring onions."
+  },
+  "Plain Naan": {
+    "description": "Soft, leavened flatbread baked in a traditional tandoor oven.",
+    "spice": 0,
+    "visual": "Golden-brown, fluffy texture served on a rustic wooden board, garnished with fresh coriander."
+  },
+  "Butter Naan": {
+    "description": "Fluffy naan brushed with rich, melted butter for a savory finish.",
+    "spice": 0,
+    "visual": "Glossy, warm naan with a golden sheen, served on a white plate, garnished with herbs."
+  },
+  "Garlic Naan": {
+    "description": "Naan infused with minced garlic and herbs, baked to perfection in a tandoor.",
+    "spice": 1,
+    "visual": "Golden-brown naan topped with roasted garlic pieces, served on a slate platter with herbs."
+  },
+  "Tandoori Roti": {
+    "description": "Whole wheat flatbread cooked in a tandoor, offering a smoky flavor.",
+    "spice": 0,
+    "visual": "Rustic, dark-brown roti with a slightly charred exterior, served on a woven basket."
+  },
+  "Olive Jalapeno Pickle Naan": {
+    "description": "Naan stuffed with tangy olives and spicy jalapenos, baked in a tandoor.",
+    "spice": 2,
+    "visual": "Golden naan with visible olive and jalapeno bits, served on a colorful plate."
+  },
+  "Ghee Lanka Naan": {
+    "description": "Naan generously brushed with ghee and infused with coconut for a tropical twist.",
+    "spice": 0,
+    "visual": "Soft, shiny naan with a light golden color, served on a banana leaf."
+  },
+  "Ghee Lebu Lanka Naan": {
+    "description": "Naan enriched with ghee and zesty lemon, delivering a refreshing flavor.",
+    "spice": 0,
+    "visual": "Bright, golden naan with a hint of lemon zest, served on a decorative plate."
+  },
+  "Mysore Naan": {
+    "description": "Naan filled with spiced potatoes and herbs, reflecting South Indian flavors.",
+    "spice": 1,
+    "visual": "Fluffy naan with a golden crust, sliced open to reveal a spiced potato filling."
+  },
+  "Cheese Naan": {
+    "description": "Naan stuffed with a blend of rich cheeses, baked until gooey and golden.",
+    "spice": 0,
+    "visual": "Puffed naan with melted cheese oozing out, served on a vibrant plate."
+  },
+  "Butter Roti": {
+    "description": "Whole wheat roti brushed with creamy butter, offering a simple yet satisfying taste.",
+    "spice": 0,
+    "visual": "Warm, soft roti with a glossy butter finish, served on a rustic wooden board."
+  },
+  "Mysore Roti": {
+    "description": "Thin, crispy roti made from rice flour, showcasing a unique texture.",
+    "spice": 0,
+    "visual": "Crispy, golden-brown roti with a delicate texture, served on a traditional plate."
+  },
+  "Laccha Paratha": {
+    "description": "Layered whole wheat flatbread, cooked to a flaky perfection in a tandoor.",
+    "spice": 0,
+    "visual": "Beautifully layered, golden-brown paratha served on a woven basket, garnished with herbs."
+  },
+  "Aloo Paratha": {
+    "description": "Stuffed flatbread filled with spiced mashed potatoes, cooked until golden and crispy.",
+    "spice": 1,
+    "visual": "Golden-brown paratha with visible potato filling, served with yogurt and pickles."
+  },
+  "Paneer Paratha": {
+    "description": "Flaky flatbread stuffed with spiced paneer, offering a rich and savory bite.",
+    "spice": 1,
+    "visual": "Golden paratha with paneer peeking through, served on a colorful plate with chutney."
+  },
+  "Chicken Keema Paratha": {
+    "description": "Whole wheat flatbread filled with spiced minced chicken, baked until golden.",
+    "spice": 2,
+    "visual": "Golden-brown paratha with visible chicken filling, served with a side of raita."
+  },
+  "Kulcha Paneer": {
+    "description": "Soft, leavened bread stuffed with spiced paneer, baked in a tandoor.",
+    "spice": 1,
+    "visual": "Fluffy kulcha with a golden crust, served on a decorative plate with herbs."
+  },
+  "Kulcha Chicken Keema": {
+    "description": "Leavened bread filled with spiced minced chicken, baked to a soft perfection.",
+    "spice": 2,
+    "visual": "Golden kulcha with chicken filling visible, served on a vibrant platter with chutney."
+  },
+  "Ocean Breeze": {
+    "description": "A refreshing blend of coconut water, pineapple juice, and mint, served chilled.",
+    "spice": 0,
+    "visual": "Translucent turquoise liquid garnished with mint leaves, served in a tall glass with ice."
+  },
+  "White Angel": {
+    "description": "Creamy yogurt drink infused with cardamom and rose water, served over crushed ice.",
+    "spice": 0,
+    "visual": "Pale white drink topped with edible rose petals, served in a delicate glass."
+  },
+  "The Mermaid": {
+    "description": "A vibrant mix of blue curacao, lemon juice, and soda, garnished with citrus slices.",
+    "spice": 0,
+    "visual": "Bright blue beverage with a frothy top, served in a curvy glass adorned with lemon wedges."
+  },
+  "Watermelon Mojito": {
+    "description": "A refreshing fusion of watermelon, mint, lime, and soda, served over ice.",
+    "spice": 0,
+    "visual": "Bright pink drink with mint leaves and watermelon chunks, served in a tall glass."
+  },
+  "Oreo Milkshake": {
+    "description": "Creamy milkshake blended with Oreo cookies and topped with whipped cream.",
+    "spice": 0,
+    "visual": "Rich brown shake with crushed Oreo on top, served in a classic milkshake glass."
+  },
+  "Cold Coffee": {
+    "description": "Chilled coffee blended with milk and sugar, served frothy and cold.",
+    "spice": 0,
+    "visual": "Dark brown beverage with a creamy foam layer, served in a stylish glass."
+  },
+  "Fresh Lime Soda": {
+    "description": "Zesty lime juice mixed with soda water and a hint of sugar, served chilled.",
+    "spice": 0,
+    "visual": "Clear sparkling drink with lime slices and mint, served in a tall, elegant glass."
+  },
+  "Masala Tea": {
+    "description": "A fragrant blend of black tea, spices, and milk, simmered to perfection.",
+    "spice": 1,
+    "visual": "Rich amber color with frothy milk, garnished with a sprinkle of cinnamon and cardamom."
+  },
+  "Black Tea": {
+    "description": "Strong, brewed black tea served hot, showcasing its robust flavor and aroma.",
+    "spice": 0,
+    "visual": "Deep mahogany hue in a classic porcelain cup, steam rising gently from the surface."
+  },
+  "Coffee": {
+    "description": "Freshly brewed coffee with a smooth, rich flavor, served hot and aromatic.",
+    "spice": 0,
+    "visual": "Dark brown liquid in an elegant cup, topped with a light crema and a coffee bean garnish."
+  },
+  "Dahi Lassi": {
+    "description": "A creamy yogurt drink blended with water, salt, and spices for a refreshing taste.",
+    "spice": 0,
+    "visual": "Pale white lassi served in a traditional clay cup, garnished with a sprinkle of cumin and mint leaves."
+  },
+  "Mango Lassi": {
+    "description": "Smooth yogurt blended with ripe mango pulp and a hint of cardamom for sweetness.",
+    "spice": 0,
+    "visual": "Vibrant yellow lassi in a tall glass, topped with a slice of fresh mango and pistachio crumbles."
+  },
+  "Shahi Badam Kesar Lassi": {
+    "description": "Rich yogurt drink infused with saffron, almonds, and a touch of rosewater for luxury.",
+    "spice": 0,
+    "visual": "Golden-hued lassi in an ornate glass, garnished with slivered almonds and a saffron strand."
+  },
+  "Punjabi Veg Tadka": {
+    "description": "A medley of seasonal vegetables simmered with aromatic spices and tempered with ghee.",
+    "spice": 1,
+    "visual": "Vibrant mix of greens and yellows, garnished with fresh coriander, served in a rustic bowl."
+  },
+  "Punjabi Egg Tadka": {
+    "description": "Boiled eggs cooked in a spiced tomato-onion gravy, finished with a fragrant tempering.",
+    "spice": 1,
+    "visual": "Sliced eggs nestled in a rich, red sauce, topped with cilantro, served in a deep dish."
+  },
+  "Punjabi Chicken Tadka": {
+    "description": "Tender chicken pieces cooked in a spiced tomato gravy, enriched with a buttery tempering.",
+    "spice": 2,
+    "visual": "Golden chicken pieces in a vibrant red sauce, garnished with green chilies, served in a clay pot."
+  },
+  "Punjabi Egg Chicken Tadka": {
+    "description": "A hearty blend of chicken and boiled eggs in a rich, spiced gravy.",
+    "spice": 2,
+    "visual": "Egg halves and chicken chunks in a thick, red sauce, garnished with cilantro, in a round bowl."
+  },
+  "Punjabi Mutton Keema Tadka": {
+    "description": "Minced mutton cooked with spices and tempered with ghee, offering a rich flavor profile.",
+    "spice": 2,
+    "visual": "Crumbled mutton with a deep brown hue, garnished with onions and herbs, served in a traditional bowl."
+  },
+  "Dal Makhani": {
+    "description": "Slow-cooked black lentils in a creamy tomato sauce, finished with butter and spices.",
+    "spice": 1,
+    "visual": "Rich, dark brown dal topped with a swirl of cream, served in a copper bowl with a rustic feel."
+  },
+  "Bhaja Muger Dal": {
+    "description": "Roasted split mung beans cooked with spices, offering a nutty flavor and creamy texture.",
+    "spice": 0,
+    "visual": "Pale yellow dal with a smooth texture, garnished with cilantro, served in a simple white bowl."
+  },
+  "Kaju Kismis Mug Dal": {
+    "description": "Split mung dal cooked with cashews and raisins, creating a sweet and savory dish.",
+    "spice": 0,
+    "visual": "Golden dal with a glossy finish, adorned with cashews and raisins, served in an elegant bowl."
+  },
+  "Macher Matha Dal": {
+    "description": "Bengali lentil soup with fish head, infused with spices and aromatic herbs.",
+    "spice": 1,
+    "visual": "Light yellow dal with fish head pieces, garnished with green chilies, served in a traditional bowl."
+  },
+  "Chingri Diye Sona Mug Dal": {
+    "description": "Mung dal cooked with succulent prawns, offering a rich and flavorful experience.",
+    "spice": 2,
+    "visual": "Golden dal with pink prawns, garnished with cilantro, served in a deep, rustic dish."
+  },
+  "Plain Doi": {
+    "description": "Creamy yogurt, subtly tangy and smooth, perfect as a cooling accompaniment.",
+    "spice": 0,
+    "visual": "White, creamy yogurt in a clay pot, garnished with a sprinkle of cardamom, served simply."
+  },
+  "Bund Raita": {
+    "description": "Refreshing yogurt mixed with finely chopped vegetables and spices, offering a cooling effect.",
+    "spice": 0,
+    "visual": "Thick, white yogurt with colorful vegetable flecks, served in a small bowl with a sprinkle of cumin."
+  },
+  "Mixed Raita": {
+    "description": "A blend of yogurt with assorted vegetables and spices, providing a cooling contrast to spicy dishes.",
+    "spice": 0,
+    "visual": "Creamy yogurt with vibrant vegetable pieces, garnished with mint, served in a decorative bowl."
+  },
+  "Grilled Cheese American Corn Sandwich": {
+    "description": "Toasted bread filled with melted cheese and sweet corn, finished with herbs.",
+    "spice": 0,
+    "visual": "Golden-brown toasted sandwich, oozing cheese, garnished with fresh parsley on a rustic wooden board."
+  },
+  "Cheese Corn Club Sandwich": {
+    "description": "Layered sandwich with creamy cheese, sweet corn, and crisp vegetables, served with a side.",
+    "spice": 0,
+    "visual": "Three-tiered sandwich with vibrant layers, garnished with microgreens, served on a sleek white plate."
+  },
+  "Tandoori Chicken Sandwich": {
+    "description": "Grilled tandoori chicken in a soft bun, complemented by mint chutney and fresh veggies.",
+    "spice": 2,
+    "visual": "Vibrant orange chicken peeking from a toasted bun, garnished with lettuce and a lime wedge."
+  },
+  "Tandoori Chicken Club Sandwich": {
+    "description": "Triple-layered sandwich with spiced tandoori chicken, crisp lettuce, and tangy sauce.",
+    "spice": 2,
+    "visual": "Stacked sandwich with colorful layers, garnished with cherry tomatoes, served on a wooden platter."
+  },
+  "Laccha Paneer Tikka Roll": {
+    "description": "Spiced paneer cubes wrapped in a flaky paratha with onions and mint chutney.",
+    "spice": 1,
+    "visual": "Rolled paratha with golden paneer, garnished with fresh cilantro, served on a banana leaf."
+  },
+  "Laccha Double Egg Roll": {
+    "description": "Soft paratha filled with spiced scrambled eggs and onions, rolled for easy eating.",
+    "spice": 1,
+    "visual": "Rolled paratha with vibrant yellow egg filling, garnished with sliced green chilies, served in a paper wrap."
+  },
+  "Laccha Egg Chicken Roll": {
+    "description": "A hearty roll of spiced chicken and eggs, wrapped in a flaky paratha.",
+    "spice": 2,
+    "visual": "Golden roll with a rich filling, garnished with pickled onions, served on a rustic plate."
+  },
+  "Laccha Tandoori Murgh Tikka Roll": {
+    "description": "Tender tandoori chicken tikka wrapped in a flaky paratha with fresh veggies.",
+    "spice": 3,
+    "visual": "Vibrant red chicken tucked in a paratha, garnished with fresh mint, served on a wooden board."
+  },
+  "Dahi Papri Chaat": {
+    "description": "Crispy fried dough wafers topped with yogurt, tamarind chutney, and spices.",
+    "spice": 1,
+    "visual": "Golden-brown papris, creamy yogurt, vibrant green chutney, garnished with pomegranate seeds, served on a white plate."
+  },
+  "Gujiya Dahi Vada": {
+    "description": "Soft lentil dumplings soaked in yogurt, drizzled with tangy chutneys and spices.",
+    "spice": 1,
+    "visual": "Pale yellow vadas nestled in creamy yogurt, topped with red chili powder and coriander, served in a traditional bowl."
+  },
+  "Baked Veg Samosa": {
+    "description": "Flaky pastry filled with spiced potatoes, peas, and herbs, baked to perfection.",
+    "spice": 1,
+    "visual": "Golden-brown samosas with a crisp texture, garnished with fresh cilantro, served on a rustic wooden board."
+  },
+  "Samosa Chaat": {
+    "description": "Crispy samosas crumbled and layered with yogurt, chutneys, and spices for a savory treat.",
+    "spice": 2,
+    "visual": "Crumbled samosas topped with white yogurt, green chutney, and garnished with sev, served in a vibrant bowl."
+  },
+  "Khasta Kachori": {
+    "description": "Flaky, deep-fried pastry filled with spiced lentils, served with tangy chutney.",
+    "spice": 2,
+    "visual": "Golden kachoris with a slightly cracked surface, served with a side of green chutney on a decorative plate."
+  },
+  "Kachori Chaat": {
+    "description": "Crispy kachoris topped with yogurt, chutneys, and spices, creating a flavorful explosion.",
+    "spice": 2,
+    "visual": "Layered kachoris with yogurt and chutneys, sprinkled with sev and coriander, served in a colorful dish."
+  },
+  "Spaghetti Olio Veg": {
+    "description": "Spaghetti tossed in garlic-infused olive oil, finished with fresh herbs and seasonal vegetables.",
+    "spice": 1,
+    "visual": "Golden strands of spaghetti, vibrant green herbs, and colorful vegetables, served in a rustic bowl."
+  },
+  "Spaghetti Olio Chicken": {
+    "description": "Spaghetti sautéed with tender chicken pieces in garlic-infused olive oil and fresh herbs.",
+    "spice": 1,
+    "visual": "A generous portion of spaghetti with succulent chicken, garnished with parsley, served in a deep dish."
+  },
+  "Penne Pasta Red Sauce Veg": {
+    "description": "Penne pasta enveloped in a rich tomato sauce, complemented by seasonal vegetables and herbs.",
+    "spice": 1,
+    "visual": "Vibrant red sauce coating the penne, topped with fresh basil, served in a white bowl."
+  },
+  "Penne Pasta Red Sauce Chicken": {
+    "description": "Penne pasta in a savory tomato sauce, featuring tender chicken pieces and aromatic herbs.",
+    "spice": 1,
+    "visual": "Penne pasta in a luscious red sauce, garnished with chicken and fresh basil, served elegantly."
+  },
+  "Cheesy Crunchy Veg Burger": {
+    "description": "A vibrant vegetable patty with melted cheese, served in a toasted brioche bun.",
+    "spice": 1,
+    "visual": "Brightly colored veggies peek through a golden, crispy patty, garnished with fresh lettuce and served on a rustic wooden board."
+  },
+  "Longer Crispy Chicken Burger": {
+    "description": "Juicy chicken fillet, coated in a spiced batter, nestled in a soft bun.",
+    "spice": 2,
+    "visual": "Golden brown chicken fillet topped with crisp lettuce and tangy sauce, served with a side of fries."
+  },
+  "Cheesy Chicken Burger": {
+    "description": "Tender chicken patty topped with rich cheese, served in a fluffy bun with fresh toppings.",
+    "spice": 1,
+    "visual": "Melting cheese drapes over a succulent chicken patty, garnished with pickles and vibrant greens on a plate."
+  },
+  "Mexican Chicken Patty Burger": {
+    "description": "Spiced chicken patty infused with Mexican flavors, topped with zesty salsa and avocado.",
+    "spice": 2,
+    "visual": "Colorful salsa and creamy avocado adorn a perfectly grilled chicken patty, served on a vibrant plate."
+  },
+  "Mexican Chicken Salad Burger": {
+    "description": "Grilled chicken on a bed of fresh greens, topped with Mexican spices and dressing.",
+    "spice": 1,
+    "visual": "A colorful salad of greens, tomatoes, and corn, with a grilled chicken breast in the center, elegantly arranged."
+  },
+  "Chicken Patty Burger Thousand Island": {
+    "description": "Crispy chicken patty slathered with Thousand Island dressing, served on a toasted bun.",
+    "spice": 0,
+    "visual": "A golden chicken patty with a generous drizzle of creamy dressing, garnished with lettuce and served on a classic plate."
+  },
+  "Veg Onion Pizza Medium": {
+    "description": "Thin crust topped with caramelized onions, fresh tomatoes, and a blend of Indian spices.",
+    "spice": 1,
+    "visual": "Golden-brown crust with vibrant red and green toppings, garnished with fresh cilantro, served on a rustic wooden board."
+  },
+  "Veg Onion Pizza Family": {
+    "description": "Large thin crust pizza layered with caramelized onions, tomatoes, and aromatic Indian herbs.",
+    "spice": 1,
+    "visual": "Generous portions with colorful toppings, garnished with cilantro, served on a large wooden platter."
+  },
+  "Malai Paneer Pizza Medium": {
+    "description": "Soft crust topped with creamy malai paneer, bell peppers, and a hint of spices.",
+    "spice": 1,
+    "visual": "Creamy white cheese with vibrant green and red peppers, garnished with fresh herbs, served on a sleek black plate."
+  },
+  "Malai Paneer Pizza Family": {
+    "description": "Large pizza featuring rich malai paneer, colorful veggies, and a fragrant spice blend.",
+    "spice": 1,
+    "visual": "A colorful array of toppings on a golden crust, garnished with herbs, served on a large round platter."
+  },
+  "Chicken Kebab Pizza Medium": {
+    "description": "Thin crust topped with spiced chicken kebabs, onions, and a drizzle of mint chutney.",
+    "spice": 2,
+    "visual": "Grilled chicken pieces on a golden crust, with vibrant toppings and mint chutney drizzle, served on a rustic board."
+  },
+  "Chicken Kebab Pizza Family": {
+    "description": "Large pizza with succulent chicken kebabs, fresh vegetables, and a hint of mint.",
+    "spice": 2,
+    "visual": "Heaped with colorful toppings, garnished with mint leaves, served on a large wooden platter."
+  },
+  "BBQ Chicken Pizza Medium": {
+    "description": "Thin crust pizza topped with BBQ chicken, onions, and cilantro for a smoky flavor.",
+    "spice": 1,
+    "visual": "Richly colored BBQ chicken with a glossy finish, garnished with cilantro, served on a sleek black plate."
+  },
+  "BBQ Chicken Pizza Family": {
+    "description": "Large pizza featuring BBQ chicken, fresh veggies, and a smoky, tangy sauce.",
+    "spice": 1,
+    "visual": "Generously topped with vibrant BBQ chicken and herbs, served on a large round platter."
+  },
+  "Chicken Deep Dish Pizza": {
+    "description": "Thick, buttery crust filled with spiced chicken, mozzarella, and a rich tomato sauce.",
+    "spice": 2,
+    "visual": "Golden-brown deep dish with melted cheese bubbling over, garnished with herbs, served in a cast-iron skillet."
+  },
+  "Kancha Aamer Chutney": {
+    "description": "A tangy green mango chutney made with raw mangoes, spices, and sugar.",
+    "spice": 1,
+    "visual": "Vibrant green with a glossy texture, garnished with mint leaves, served in a small bowl."
+  },
+  "Chutney of the Day": {
+    "description": "A seasonal chutney crafted from fresh ingredients, highlighting unique flavors and spices.",
+    "spice": 1,
+    "visual": "Colorful blend showcasing seasonal ingredients, served in a rustic dish with a sprinkle of herbs."
+  },
+  "Papad": {
+    "description": "Crispy lentil wafers, seasoned and roasted to perfection, ideal for dipping.",
+    "spice": 0,
+    "visual": "Golden brown, thin and crisp, arranged in a fan shape on a decorative plate."
+  },
+  "Rasgulla": {
+    "description": "Soft, spongy cheese balls soaked in light sugar syrup, made from chhena.",
+    "spice": 0,
+    "visual": "Pale white spheres glistening in a clear syrup, garnished with a mint leaf, served in a shallow bowl."
+  },
+  "Gulab Jamun": {
+    "description": "Fried dough balls made from khoya, soaked in fragrant rose syrup.",
+    "spice": 0,
+    "visual": "Deep brown, glossy spheres arranged in a pyramid, drizzled with syrup and sprinkled with pistachios."
+  },
+  "Rasmalai": {
+    "description": "Soft chhena discs soaked in creamy, cardamom-infused milk with a hint of saffron.",
+    "spice": 0,
+    "visual": "Pale yellow discs floating in a rich, creamy milk, garnished with slivers of pistachio and saffron strands."
+  },
+  "Kala Jamun": {
+    "description": "Dark, rich dough balls made from khoya, deep-fried and soaked in sugar syrup.",
+    "spice": 0,
+    "visual": "Glossy, dark brown spheres presented in syrup, garnished with silver leaf and crushed nuts."
+  },
+  "Langcha": {
+    "description": "Fried cylindrical sweets made from chhena, soaked in sugar syrup for a sweet finish.",
+    "spice": 0,
+    "visual": "Golden-brown, elongated sweets arranged neatly, glistening with syrup and garnished with a sprinkle of cardamom."
+  },
+  "Keshari Bhog": {
+    "description": "Saffron-infused rice pudding enriched with nuts and dried fruits, a festive delight.",
+    "spice": 0,
+    "visual": "Vibrant yellow pudding topped with almond slivers and raisins, served in a traditional bowl."
+  },
+  "Baked Rasgulla": {
+    "description": "Baked chhena balls in a light syrup, offering a unique twist on the classic.",
+    "spice": 0,
+    "visual": "Golden-brown spheres nestled in a light syrup, garnished with a dusting of cardamom powder."
+  },
+  "Doi Bhapa": {
+    "description": "Steamed yogurt dessert flavored with cardamom and jaggery, served chilled.",
+    "spice": 0,
+    "visual": "Creamy, pale yellow pudding in a small bowl, garnished with a sprinkle of crushed nuts."
+  },
+  "Sweet": {
+    "description": "A selection of assorted Indian sweets showcasing rich flavors and textures.",
+    "spice": 0,
+    "visual": "An elegant platter featuring colorful sweets like laddoos and barfis, artfully arranged with garnishes."
+  },
+  "Aam Doi": {
+    "description": "Creamy yogurt infused with ripe mango puree, offering a refreshing taste of summer.",
+    "spice": 0,
+    "visual": "Vibrant orange yogurt served in a clay pot, garnished with mango slices and mint leaves."
+  },
+  "Gajar Halwa": {
+    "description": "Slow-cooked grated carrots with milk, sugar, and nuts, creating a rich dessert.",
+    "spice": 0,
+    "visual": "Bright orange halwa topped with cashews and almonds, served warm in a decorative bowl."
+  },
+  "Paan Custard": {
+    "description": "Custard infused with the flavors of betel leaves and spices, a unique twist on dessert.",
+    "spice": 0,
+    "visual": "Pale green custard in a glass, garnished with chopped nuts and a betel leaf."
+  },
+  "Mango Panna Cotta": {
+    "description": "Silky panna cotta infused with fresh mango puree, creating a tropical dessert experience.",
+    "spice": 0,
+    "visual": "Bright yellow panna cotta topped with mango chunks, served in a clear glass with a mint sprig."
+  },
+  "Blueberry Panna Cotta": {
+    "description": "Creamy panna cotta layered with a vibrant blueberry compote for a refreshing finish.",
+    "spice": 0,
+    "visual": "White panna cotta topped with a deep purple blueberry layer, served in a sleek glass."
+  },
+  "Mayer Bari Aadorer Bhog Veg": {
+    "description": "A vibrant mix of seasonal vegetables, lightly spiced and sautéed with mustard oil.",
+    "spice": 1,
+    "visual": "Bright green and orange vegetables, glistening with mustard oil, served in a traditional brass bowl."
+  },
+  "Padmapatar Bhog": {
+    "description": "Tender rice steamed in lotus leaves, infused with fragrant spices and herbs.",
+    "spice": 1,
+    "visual": "Steamed rice wrapped in green lotus leaves, garnished with fresh coriander and served on a banana leaf."
+  },
+  "Mayer Bari Moha Bhog": {
+    "description": "A rich assortment of lentils, vegetables, and spices, slow-cooked for depth of flavor.",
+    "spice": 2,
+    "visual": "Golden lentil curry with vibrant vegetables, garnished with cilantro, served in a clay pot."
+  },
+  "Polao Murir Mangsho Bhog": {
+    "description": "Aromatic basmati rice cooked with tender mutton and crispy fried onions for richness.",
+    "spice": 2,
+    "visual": "Fluffy rice with tender chunks of mutton, topped with caramelized onions, served in a deep bowl."
+  },
+  "Polao Khasir Mangsho Bhog": {
+    "description": "Fragrant basmati rice cooked with succulent goat meat and warm spices, creating a hearty dish.",
+    "spice": 2,
+    "visual": "Golden rice with tender goat pieces, garnished with whole spices, served in an ornate dish."
+  },
+  "Polao Murir Mangsho Moha Bhog": {
+    "description": "A luxurious blend of basmati rice, mutton, and aromatic spices, perfect for special occasions.",
+    "spice": 2,
+    "visual": "Lush rice interspersed with mutton pieces, garnished with fried onions, served elegantly in a silver bowl."
+  },
+  "Polao Khasir Mangsho Moha Bhog": {
+    "description": "Exquisite basmati rice paired with rich goat meat and aromatic spices for a royal feast.",
+    "spice": 2,
+    "visual": "Richly colored rice with tender goat meat, adorned with whole spices, served in a decorative vessel."
+  },
+  "Paka Aamer Pastry": {
+    "description": "A flaky pastry filled with ripe mango pulp and cardamom, baked to perfection.",
+    "spice": 0,
+    "visual": "Golden-brown pastry with a glossy mango glaze, garnished with fresh mint leaves."
+  },
+  "Nolen Gurer Pastry": {
+    "description": "A rich pastry infused with traditional Bengali jaggery, layered with creamy filling.",
+    "spice": 0,
+    "visual": "Deep brown pastry with a shiny glaze, topped with crushed pistachios and a drizzle of jaggery."
+  },
+  "Rum Ball Chocolate Pastry": {
+    "description": "Chocolate pastry balls infused with spiced rum, rolled in cocoa powder.",
+    "spice": 0,
+    "visual": "Dark chocolate spheres dusted with cocoa, arranged on a sleek white plate."
+  },
+  "Chocolate Doughnut": {
+    "description": "Soft, fluffy doughnut coated in rich chocolate glaze, sprinkled with chocolate shavings.",
+    "spice": 0,
+    "visual": "Glazed chocolate doughnut with a glossy finish, garnished with a sprinkle of chocolate flakes."
+  },
+  "Chocolate Pastry": {
+    "description": "A delicate pastry filled with smooth chocolate ganache, elegantly baked and shaped.",
+    "spice": 0,
+    "visual": "Rich, dark pastry with a shiny chocolate top, served on a minimalist plate."
+  },
+  "Butterscotch Pastry": {
+    "description": "Light pastry layered with creamy butterscotch filling, topped with toffee drizzle.",
+    "spice": 0,
+    "visual": "Golden pastry with a glossy butterscotch topping, garnished with crushed toffee bits."
+  },
+  "Red Velvet Pastry": {
+    "description": "Velvety red pastry filled with cream cheese frosting, elegantly layered for a striking effect.",
+    "spice": 0,
+    "visual": "Vibrant red pastry with white cream cheese frosting, garnished with edible flowers."
+  },
+  "Black Forest Pastry": {
+    "description": "Chocolate pastry layered with cherries and whipped cream, a classic German delight.",
+    "spice": 0,
+    "visual": "Rich chocolate layers with bright red cherries, topped with fluffy cream and chocolate shavings."
+  },
+  "Handmade Almond Chocolate": {
+    "description": "Rich chocolate studded with crunchy almond pieces, handcrafted for a luxurious experience.",
+    "spice": 0,
+    "visual": "Dark chocolate bar with visible almond chunks, elegantly wrapped in gold foil."
+  },
+  "Crunchy Hazelnut Chocolate": {
+    "description": "Smooth chocolate blended with crunchy hazelnuts, creating a delightful texture.",
+    "spice": 0,
+    "visual": "Silky chocolate with hazelnut pieces, presented in a rustic wooden box."
+  },
+  "Coffee Almond Chocolate": {
+    "description": "Rich chocolate infused with aromatic coffee and crunchy almonds for a bold flavor.",
+    "spice": 0,
+    "visual": "Dark chocolate with a glossy finish, garnished with whole roasted coffee beans."
+  },
+  "Mendiant Chocolate": {
+    "description": "Elegant chocolate discs adorned with dried fruits and nuts, a festive French treat.",
+    "spice": 0,
+    "visual": "Artisan chocolate rounds topped with vibrant dried fruits and nuts, arranged on a decorative plate."
+  },
+  "Chocolate Fudge Nuts": {
+    "description": "Decadent chocolate fudge packed with assorted nuts, rich and indulgent.",
+    "spice": 0,
+    "visual": "Thick chocolate squares with a glossy finish, sprinkled with chopped nuts, served on a slate board."
+  },
+  "Caramel Chocolate": {
+    "description": "Silky chocolate filled with luscious caramel, creating a perfect sweet balance.",
+    "spice": 0,
+    "visual": "Shiny chocolate pieces with a gooey caramel center, elegantly displayed in a glass jar."
+  },
+  "Orange Chocolate": {
+    "description": "Zesty chocolate infused with orange essence, offering a refreshing citrus twist.",
+    "spice": 0,
+    "visual": "Dark chocolate with bright orange zest, garnished with candied orange peel on a white plate."
+  },
+  "Mango Chilli Chocolate": {
+    "description": "Exotic chocolate infused with ripe mango and a hint of chili for a surprising kick.",
+    "spice": 1,
+    "visual": "Vibrant chocolate squares with a glossy finish, garnished with chili flakes and mango slices."
+  },
+  "Gulkand Chocolate": {
+    "description": "Rich chocolate blended with rose petal preserve, offering a floral and sweet experience.",
+    "spice": 0,
+    "visual": "Dark chocolate with a delicate rose hue, garnished with edible rose petals on a fine china plate."
+  },
+  "Red Velvet Cake 450g": {
+    "description": "A rich, velvety cake layered with cream cheese frosting and a hint of cocoa.",
+    "spice": 0,
+    "visual": "Deep red layers contrasted with white cream cheese frosting, garnished with chocolate shavings."
+  },
+  "Chocolate Cake 350g": {
+    "description": "Moist chocolate sponge cake layered with rich chocolate ganache and topped with chocolate curls.",
+    "spice": 0,
+    "visual": "Dark brown layers with glossy ganache, adorned with chocolate curls, served on a white plate."
+  },
+  "Chocolate Cake 450g": {
+    "description": "Indulgent chocolate cake with velvety ganache and a dusting of cocoa powder.",
+    "spice": 0,
+    "visual": "Rich, dark brown cake with a glossy finish, garnished with fresh berries on a slate platter."
+  },
+  "Chocolate Cake 600g": {
+    "description": "A grand chocolate cake layered with decadent chocolate mousse and topped with chocolate shavings.",
+    "spice": 0,
+    "visual": "Tall, dark cake with multiple layers, elegantly garnished with chocolate shavings on a rustic wooden board."
+  },
+  "Mango Cake 450g": {
+    "description": "Light and fluffy cake infused with fresh mango puree and topped with mango cream.",
+    "spice": 0,
+    "visual": "Vibrant yellow cake with a smooth mango cream layer, garnished with fresh mango slices."
+  },
+  "Butterscotch Cake 350g": {
+    "description": "Soft sponge cake layered with creamy butterscotch frosting and a drizzle of caramel.",
+    "spice": 0,
+    "visual": "Golden brown cake with a glossy butterscotch glaze, garnished with crushed nuts on a delicate plate."
+  },
+  "Butterscotch Cake 600g": {
+    "description": "Decadent butterscotch cake with layers of rich frosting and a caramel drizzle.",
+    "spice": 0,
+    "visual": "Lush, layered cake with a smooth butterscotch finish, elegantly adorned with caramel swirls."
+  },
+  "Pineapple Cake 450g": {
+    "description": "Light and airy cake infused with pineapple and topped with fresh pineapple chunks.",
+    "spice": 0,
+    "visual": "Pale yellow cake with a glossy pineapple glaze, garnished with fresh pineapple pieces and mint leaves."
+  },
+  "Black Forest Cake 350g": {
+    "description": "Classic chocolate cake layered with cherries and whipped cream, finished with chocolate shavings.",
+    "spice": 0,
+    "visual": "Rich chocolate layers with a vibrant cherry topping, elegantly decorated with whipped cream and chocolate shavings."
+  },
+  "Black Forest Cake 600g": {
+    "description": "Lush black forest cake with multiple layers of chocolate, cherries, and whipped cream.",
+    "spice": 0,
+    "visual": "Tall, decadent layers of chocolate and cherries, beautifully garnished with whipped cream and dark chocolate curls."
+  },
+  "Birthday Candle": {
+    "description": "A classic birthday candle to add a festive touch to your celebration.",
+    "spice": 0,
+    "visual": "Brightly colored candle, standing upright, perfect for topping off any cake with joy."
+  },
+  "Kesar Pesta Kulfi": {
+    "description": "Traditional Indian ice cream made with saffron, pistachios, and condensed milk.",
+    "spice": 0,
+    "visual": "Creamy golden-yellow kulfi garnished with crushed pistachios, served in a decorative bowl."
+  },
+  "Coconut Kulfi": {
+    "description": "Rich coconut-flavored ice cream infused with cardamom and garnished with toasted coconut flakes.",
+    "spice": 0,
+    "visual": "Creamy white kulfi topped with golden-brown toasted coconut, served in a rustic terracotta cup."
+  },
+  "Mango Sundae": {
+    "description": "Creamy vanilla ice cream layered with fresh mango puree and topped with mango chunks.",
+    "spice": 0,
+    "visual": "Vibrant yellow mango sundae with a scoop of ice cream, garnished with mint leaves."
+  },
+  "Chocolate Sundae": {
+    "description": "Classic sundae featuring rich chocolate ice cream drizzled with chocolate sauce and nuts.",
+    "spice": 0,
+    "visual": "Dark chocolate sundae topped with whipped cream, chocolate shavings, and a cherry on top."
+  },
+  "Brownie Sundae": {
+    "description": "Warm brownie topped with vanilla ice cream, drizzled with chocolate sauce and nuts.",
+    "spice": 0,
+    "visual": "Decadent brownie square with melting ice cream, garnished with chocolate drizzle and crushed nuts."
+  },
+  "Royal Falooda": {
+    "description": "Layered dessert with vermicelli, basil seeds, rose syrup, and ice cream, served chilled.",
+    "spice": 0,
+    "visual": "Colorful layers of falooda served in a tall glass, topped with a scoop of ice cream."
+  },
+  "Brownie with Ice Cream Normal": {
+    "description": "Rich brownie served with a scoop of vanilla ice cream and chocolate drizzle.",
+    "spice": 0,
+    "visual": "Warm brownie topped with a scoop of ice cream, drizzled with chocolate sauce, served on a plate."
+  },
+  "Brownie with Ice Cream Sizzling": {
+    "description": "Sizzling brownie served with vanilla ice cream, creating a delightful contrast of temperatures.",
+    "spice": 0,
+    "visual": "Sizzling brownie on a hot plate with melting ice cream, garnished with chocolate sauce."
+  },
+  "Tutti Frutti Sundae": {
+    "description": "Colorful sundae with vanilla ice cream, mixed candied fruits, and a cherry on top.",
+    "spice": 0,
+    "visual": "Vibrant sundae filled with assorted fruit pieces, topped with whipped cream and a cherry."
+  },
+  "Crunchy Orange Ice Cream": {
+    "description": "Refreshing orange ice cream with a crunchy texture, infused with zesty orange flavor.",
+    "spice": 0,
+    "visual": "Bright orange ice cream with a crunchy topping, served in a modern glass dish."
+  },
+  "Berry & Cookie Ice Cream": {
+    "description": "Creamy ice cream blended with mixed berries and cookie crumbles for added texture.",
+    "spice": 0,
+    "visual": "Swirled pink and white ice cream with berry pieces and cookie crumbles, served in a bowl."
+  },
+  "French Fiesta 1 Scoop": {
+    "description": "Single scoop of rich French-style ice cream, crafted with premium ingredients.",
+    "spice": 0,
+    "visual": "Elegant scoop of ice cream served in a delicate dish, garnished with fresh fruit."
+  },
+  "French Fiesta 2 Scoop": {
+    "description": "Two scoops of luxurious French-style ice cream, offering a delightful flavor experience.",
+    "spice": 0,
+    "visual": "Two elegant scoops of ice cream in a stylish bowl, garnished with fruit and mint."
+  },
+  "Pink Velvet Bingsu": {
+    "description": "Fluffy shaved ice topped with pink velvet cake, sweetened condensed milk, and fresh strawberries.",
+    "spice": 0,
+    "visual": "Delicate pink and white layers, garnished with strawberry slices, served in a clear bowl."
+  },
+  "Cotton Candy Bingsu": {
+    "description": "Light shaved ice adorned with fluffy cotton candy and drizzled with fruity syrups.",
+    "spice": 0,
+    "visual": "Vibrant pastel colors, topped with a cloud of cotton candy, in a wide, shallow dish."
+  },
+  "Blueberry Bingsu with Popping Bob": {
+    "description": "Refreshing shaved ice layered with blueberry puree and topped with popping boba.",
+    "spice": 0,
+    "visual": "Rich purple and white contrasts, adorned with glistening popping boba, served in a tall glass."
+  },
+  "Red Current Hungarian Kurtos": {
+    "description": "Traditional chimney cake filled with sweet red currant jam and dusted with powdered sugar.",
+    "spice": 0,
+    "visual": "Golden-brown spiral pastry, vibrant red filling peeking through, served on a rustic wooden board."
+  },
+  "Choco Nutty Hungarian Kurtos": {
+    "description": "Chimney cake generously coated with chocolate and sprinkled with crushed nuts.",
+    "spice": 0,
+    "visual": "Rich chocolate glaze over a golden-brown pastry, topped with a sprinkle of crushed nuts, on a slate plate."
+  },
+  "Mutton Seekh Kebab (6 pcs)": {
+    "description": "Grilled spiced minced mutton skewers, infused with herbs and cooked over charcoal.",
+    "spice": 2,
+    "visual": "Golden-brown kebabs served on a wooden platter, garnished with fresh mint leaves and onion rings."
+  },
+  "Chhana Kavasur Chop (6 pcs)": {
+    "description": "Crispy golden fritters made with spiced chhana and fresh herbs, deep-fried to perfection.",
+    "spice": 1,
+    "visual": "Golden-brown fritters arranged on a white plate, garnished with fresh coriander and lemon wedges."
+  },
+  "Mochar Chop (6 pcs)": {
+    "description": "Savory cutlets of banana flower, spiced and coated in breadcrumbs, then fried until crisp.",
+    "spice": 2,
+    "visual": "Deep-fried cutlets with a crunchy exterior, served on a banana leaf with a side of tangy chutney."
+  }
+}

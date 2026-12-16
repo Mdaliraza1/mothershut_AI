@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120e0b">
+  <title>{{ restaurant }} · Tablet setup</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/table/table.css">
+  <link rel="stylesheet" href="/static/staff/staff.css">
+</head>
+<body class="ops" data-mark="{{ restaurant[:1] }}">
+  <div class="overlay" style="position:fixed">
+    <form class="welcome-card form" id="setupForm" style="justify-items:center">
+      <span class="brand-mark brand-mark-lg" aria-hidden="true">{{ restaurant[:1] }}</span>
+      <h1>Set up this tablet</h1>
+      <p class="muted" id="current">Choose the table this tablet sits on. Guests won't be able to switch tables.</p>
+      <select name="table" style="max-width:260px;height:52px;font-size:18px">
+        {% for n in range(1, tables + 1) %}<option value="{{ n }}">Table {{ n }}</option>{% endfor %}
+      </select>
+      <button class="btn btn-gold btn-lg">Lock to this table</button>
+      <button type="button" class="link-btn" id="unbind">Remove the lock from this tablet</button>
+    </form>
+  </div>
+  <script src="/static/staff/staff-common.js"></script>
+  <script>
+  (() => {
+    const KEY = "boundTable";
+    let bound = null;
+    try { bound = localStorage.getItem(KEY); } catch { /* storage blocked */ }
+    if (bound) document.getElementById("current").textContent = `This tablet is locked to table ${bound}. Pick another table to change it.`;
+    const form = document.getElementById("setupForm");
+    if (bound) form.table.value = bound;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      // Only staff can lock or change a tablet: this asks for the staff PIN if one is set.
+      await Staff.api("/api/reception/tables");
+      try { localStorage.setItem(KEY, form.table.value); } catch { Staff.toast("This browser blocks storage; the lock won't stick."); return; }
+      location.href = `/table?table=${form.table.value}`;
+    });
+    document.getElementById("unbind").addEventListener("click", async () => {
+      await Staff.api("/api/reception/tables");
+      try { localStorage.removeItem(KEY); } catch { /* nothing to remove */ }
+      Staff.toast("Lock removed");
+      document.getElementById("current").textContent = "This tablet isn't locked to a table.";
+    });
+  })();
+  </script>
+</body>
+</html>

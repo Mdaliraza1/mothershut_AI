@@ -1,7 +1,7 @@
-# Web & API
+# Web & API (httpx also starts voice sessions)
+httpx>=0.27,<1
 fastapi>=0.115.0,<0.116
 uvicorn[standard]>=0.32.0,<0.33
-python-multipart>=0.0.12,<0.0.13
 
 # Config & env
 python-dotenv>=1.0.0,<2.0.0
@@ -19,11 +19,10 @@ slowapi>=0.1.9,<0.2
 filelock>=3.14.0,<4.0
 
 # Client / wake word (optional for server-only runs)
-websockets>=14.0,<15.0
 websocket-client>=1.6.0,<2.0
 pvporcupine>=3.0.0
 pyaudio>=0.2.14
 sounddevice>=0.4.6
-soundfile>=0.12.0
-requests>=2.32.0,<3.0
-pygame>=2.6.0
+
+# Bill: UPI payment QR on the table screen
+qrcode[pil]>=7.4,<9
